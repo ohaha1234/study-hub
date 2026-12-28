@@ -113,7 +113,6 @@
   padding-left: 12px;
   margin-bottom: 14px;
 }
-.transfer p,
 .shift p {
   font-size: 17px;
   font-weight: 500;
@@ -170,4 +169,112 @@
 }
 .showtitle > .action {
   flex: none;
+}
+.transfer dl {
+  display: grid;
+  grid-template-columns: 4em 1fr;
+  gap: 12px;
+  font-size: 14px;
+  margin-top: 10px;
+}
+.transfer dt {
+  color: var(--sub);
+  font-size: 13px;
+  padding-top: 2px;
+}
+.transfer [lang="en"],
+.exchange p {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.spoken,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.spoken {
+  justify-content: space-between;
+}
+.spoken button {
+  min-width: 36px;
+  margin: -8px 0;
+}
+.tools {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.tools,
+.spoken button,
+.scene-links,
+.exchange button {
+  color: var(--gold);
+  font-size: 14px;
+}
+.episode-tools {
+  justify-content: space-between;
+}
+.scene-links {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.scene-links a {
+  position: absolute;
+  right: 0;
+  top: 10px;
+}
+.culture summary {
+  line-height: 44px;
+  width: fit-content;
+}
+.exchange,
+.voice {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.exchange p + p {
+  margin-top: 8px;
+}
+.exchange small {
+  margin-right: 6px;
+}
+.shot-tools input[hidden] {
+  display: none;
+}
+.shot-tools button:first-of-type {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  flex: 1;
+  padding: 0 6px;
+  flex-wrap: wrap;
+}
+.shot-tools button:focus {
+  outline: 2px solid var(--gold);
+}
+.voice audio {
+  width: 100%;
+  margin-top: 10px;
+}
+.voice input[type="checkbox"] {
+  display: inline;
+  width: auto;
+  margin-right: 5px;
+}
+.voice label,
+.voice small {
+  display: block;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.voice .tools {
+  gap: 6px 12px;
+}
+.compare + .choices {
+  margin-top: 0;
+}
+#speaking {
+  scroll-margin-top: 80px;
 }

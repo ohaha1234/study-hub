@@ -26,7 +26,21 @@
       "example": "Whoa, spreadsheet city over here.",
       "tone": "熟人间打趣。对忙着赶工的人说，可能听成挖苦。",
       "test": "A guest sees six strollers in the hall. “Stroller city over here.”",
-      "key": "借夸张邀人一起笑。若主人正为走廊拥挤道歉，也可能听成抱怨。"
+      "key": "借夸张邀人一起笑。若主人正为走廊拥挤道歉，也可能听成抱怨。",
+      "pattern": "[Noun] city over here.",
+      "usageScene": "跟熟悉的同事一起看满屏表格，拿共同的工作量开个玩笑。",
+      "exampleZh": "嚯，这儿简直是表格之城。",
+      "pitfall": "对方正加班救火时，容易听成你在嫌表格多。",
+      "dialogue": [
+        {
+          "speaker": "Nathan",
+          "line": "Door city over here."
+        },
+        {
+          "speaker": "Kor",
+          "line": "Yes."
+        }
+      ]
     },
     {
       "id": "gamble",
@@ -38,7 +52,21 @@
       "example": "With this crowd, even a toast is a gamble.",
       "tone": "半认真半调侃，暗示听众难以预测。",
       "test": "“With our new landlord, asking for a repair is a gamble.”",
-      "key": "未必被拒，但开口可能惹来额外麻烦。这里未必有幽默感。"
+      "key": "未必被拒，但开口可能惹来额外麻烦。这里未必有幽默感。",
+      "pattern": "With [group], even [X] is a gamble.",
+      "usageScene": "聚会前提醒准备致辞的朋友，今晚这群人笑点难猜。",
+      "exampleZh": "对着这群人，连敬个酒都得碰运气。",
+      "pitfall": "当着听众说，会像在批评他们难伺候。",
+      "dialogue": [
+        {
+          "speaker": "Nathan · 旁白",
+          "line": "Humor is my go-to instinct,"
+        },
+        {
+          "speaker": "Nathan · 旁白",
+          "line": "but every joke is a gamble."
+        }
+      ]
     },
     {
       "id": "kidding",
@@ -50,7 +78,21 @@
       "example": "I’ll take the corner office. Just kidding.",
       "tone": "随性试探。涉及权力或分配时，撤回字面要求也未必消除压力。",
       "test": "Your boss says, “Guess you’re working Sunday. Just kidding.”",
-      "key": "上级即使撤回要求，下属仍可能听出加班期待。"
+      "key": "上级即使撤回要求，下属仍可能听出加班期待。",
+      "pattern": "[Outrageous request]. Just kidding.",
+      "usageScene": "和同级同事参观新办公室时，故意抢先挑最好的房间。",
+      "exampleZh": "那间转角办公室归我了。逗你的。",
+      "pitfall": "主管开分配玩笑，下属可能仍按指示执行。",
+      "dialogue": [
+        {
+          "speaker": "Nathan",
+          "line": "Shirt off? Or? Just kidding."
+        },
+        {
+          "speaker": "Nathan",
+          "line": "I'll leave my shirt on."
+        }
+      ]
     },
     {
       "id": "blog",
@@ -62,7 +104,21 @@
       "example": "She calls her newsletter Broke in Boston.",
       "tone": "适合自嘲式命名。介绍别人可改说 budget-conscious。",
       "test": "A founder calls herself a cheapskate. Can you introduce her to investors that way?",
-      "key": "自称可表示节俭，第三方照搬容易变成人身评价。"
+      "key": "自称可表示节俭，第三方照搬容易变成人身评价。",
+      "pattern": "[Adjective] in [City]",
+      "usageScene": "朋友筹办省钱通讯，跟她商量一个押头韵的自嘲刊名。",
+      "exampleZh": "她给自己的通讯起名叫《波士顿穷光蛋》。",
+      "pitfall": "用 cheap 给别人起外号会带出吝啬的意思。",
+      "dialogue": [
+        {
+          "speaker": "Kor",
+          "line": "Cheap Chick in the City."
+        },
+        {
+          "speaker": "Nathan",
+          "line": "Cheap Chick in the City?"
+        }
+      ]
     },
     {
       "id": "pulp",
@@ -74,7 +130,21 @@
       "example": "Can I get a latte, half caf, please?",
       "tone": "柜台点单的省略句。能否定制没把握时先问有没有。",
       "test": "At a café you say, “Cold brew, room for cream.” What should the barista do?",
-      "key": "给杯口留空间。短语在修饰订单，并没有要求直接加奶。"
+      "key": "给杯口留空间。短语在修饰订单，并没有要求直接加奶。",
+      "pattern": "Can I get [drink], [preference], please?",
+      "usageScene": "在咖啡店对店员先说饮品，再补充咖啡因偏好。",
+      "exampleZh": "请给我一杯拿铁，一半用低因咖啡。",
+      "pitfall": "half caf 指咖啡因减半，别用它表示半杯。",
+      "dialogue": [
+        {
+          "speaker": "店员",
+          "line": "Hi, can I help you?"
+        },
+        {
+          "speaker": "Kor",
+          "line": "…orange juice, no pulp, and a margarita, please?"
+        }
+      ]
     },
     {
       "id": "shutdown",
@@ -86,7 +156,21 @@
       "example": "When the gossip turned personal, Maya shut it down.",
       "tone": "口语，有主动制止的力度。可赞许维护边界，也可批评压制异议。",
       "test": "“I asked about overtime and HR shut it down.”",
-      "key": "说话人暗示对方主动封住了讨论空间，带有不满。"
+      "key": "说话人暗示对方主动封住了讨论空间，带有不满。",
+      "pattern": "When [topic] turns [awkward], [person] shuts it down.",
+      "usageScene": "向朋友复盘聚餐，称赞同事及时叫停人身议论。",
+      "exampleZh": "八卦一扯到个人隐私，玛雅就把话头截住了。",
+      "pitfall": "对合理质疑用这个说法，会让人想到打压异议。",
+      "dialogue": [
+        {
+          "speaker": "Nathan",
+          "line": "…shut it down."
+        },
+        {
+          "speaker": "Kor",
+          "line": "I want to shut it down."
+        }
+      ]
     },
     {
       "id": "chest",
@@ -98,7 +182,21 @@
       "example": "Do you want advice, or did you just need to get that off your chest?",
       "tone": "私下倾听。重读 just 容易显得嫌对方唠叨。",
       "test": "“Glad you got that off your chest. What am I supposed to do now?”",
-      "key": "后句把祝贺翻成讽刺，听者承担了坦白的后果。"
+      "key": "后句把祝贺翻成讽刺，听者承担了坦白的后果。",
+      "pattern": "Do you want advice, or did you just need to get [it] off your chest?",
+      "usageScene": "朋友私下吐槽完，先确认他想听建议还是只想倾诉。",
+      "exampleZh": "你想听听我的建议，还是说出来就好受些？",
+      "pitfall": "别重读 just，听起来像嫌对方啰嗦。",
+      "dialogue": [
+        {
+          "speaker": "Nathan",
+          "line": "You got this off your chest,"
+        },
+        {
+          "speaker": "Nathan",
+          "line": "It's just one night of bar trivia."
+        }
+      ]
     },
     {
       "id": "trivia",
@@ -110,7 +208,21 @@
       "example": "It’s just pickup basketball. Why keep score?",
       "tone": "口语安慰有风险。先问对方看重什么，再决定要不要淡化。",
       "test": "“It’s just book club.” Your friend has hosted it for twelve years.",
-      "key": "弱化活动也可能贬低对方多年投入和群体归属。"
+      "key": "弱化活动也可能贬低对方多年投入和群体归属。",
+      "pattern": "It’s just [activity]. Why [take it so seriously]?",
+      "usageScene": "和球友随手组队，大家开始争比分时试着降温。",
+      "exampleZh": "就是打个野球，干吗还要计分？",
+      "pitfall": "对投入训练的人说 just，会贬低他的付出。",
+      "dialogue": [
+        {
+          "speaker": "Nathan",
+          "line": "…bar trivia."
+        },
+        {
+          "speaker": "Kor",
+          "line": "No. One night of bar trivia…"
+        }
+      ]
     },
     {
       "id": "sacred",
@@ -122,7 +234,21 @@
       "example": "My lunch break is sacrosanct.",
       "tone": "日常中故意郑重，带笑说也能划出真边界。",
       "test": "“In this lab, informed consent is sacrosanct.”",
-      "key": "伦理原则与郑重措辞相称，宜按严肃底线理解。"
+      "key": "伦理原则与郑重措辞相称，宜按严肃底线理解。",
+      "pattern": "[Boundary] is sacrosanct.",
+      "usageScene": "同事约午间会议，笑着告诉他这段时间你要留给自己。",
+      "exampleZh": "我的午休时间可神圣不可侵犯。",
+      "pitfall": "对临时求助只丢下这句会显得生硬，顺带给个别的时间。",
+      "dialogue": [
+        {
+          "speaker": "Kor",
+          "line": "No. One night of bar trivia"
+        },
+        {
+          "speaker": "Kor",
+          "line": "is sacrosanct to us."
+        }
+      ]
     },
     {
       "id": "eat",
@@ -134,7 +260,21 @@
       "example": "Something about yesterday’s vote has been eating at me.",
       "tone": "私下开启严肃谈话。也可指疑虑，不必然承认过失。",
       "test": "“That gap in the audit trail has been eating at me.” Is this a confession?",
-      "key": "表达反复萦绕的疑虑，不能据此推断说话人造成了缺口。"
+      "key": "表达反复萦绕的疑虑，不能据此推断说话人造成了缺口。",
+      "pattern": "[Concern] has been eating at me.",
+      "usageScene": "投票后私下找队友，想谈一个始终放不下的疑点。",
+      "exampleZh": "昨天投票有件事一直让我心里不踏实。",
+      "pitfall": "表示反复困扰，用在一闪而过的念头上太重。",
+      "dialogue": [
+        {
+          "speaker": "Kor",
+          "line": "…eating at me for years."
+        },
+        {
+          "speaker": "对方",
+          "line": "Oh, yeah?"
+        }
+      ]
     }
   ],
   "questions": [
@@ -191,7 +331,21 @@
           "example": "Compared with getting the permit, building the deck was a walk in the park.",
           "tone": "多用于事后比较。提前说容易，会压低别人求助的正当性。",
           "test": "A manager calls tomorrow’s migration a walk in the park. Who might stay quiet?",
-          "key": "预见风险的新人可能怕显得能力不足。"
+          "key": "预见风险的新人可能怕显得能力不足。",
+          "pattern": "Compared with [X], [Y] was a walk in the park.",
+          "usageScene": "露台完工后和邻居聊审批有多折腾。",
+          "exampleZh": "跟办许可证比，搭露台简直轻而易举。",
+          "pitfall": "别在别人开工前打包票说轻松。",
+          "dialogue": [
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…motherhood was a walk in the park."
+            },
+            {
+              "speaker": "现场",
+              "line": "Hey, how's it going?"
+            }
+          ]
         },
         {
           "id": "s01e02-2",
@@ -203,7 +357,21 @@
           "example": "We hired a morning person to run the midnight desk.",
           "tone": "说性情比说不称职柔和，也更容易回避排班责任。",
           "test": "Why say “an early bird” instead of “unreliable”?",
-          "key": "限定问题发生的时段，保留对整体能力的肯定。"
+          "key": "限定问题发生的时段，保留对整体能力的肯定。",
+          "pattern": "We hired a [person type] to run [mismatched shift].",
+          "usageScene": "复盘排班时跟排班员点出作息和岗位的错配。",
+          "exampleZh": "咱们居然找了个早起型的人值午夜班。",
+          "pitfall": "morning person 和 night owl 相反，别据此断言员工不敬业。",
+          "dialogue": [
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…he was not a night owl"
+            },
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "and fell asleep within 15 minutes…"
+            }
+          ]
         },
         {
           "id": "s01e02-3",
@@ -215,7 +383,21 @@
           "example": "The client could be travelling.",
           "tone": "替缺席者留余地，也可用来争取时间。",
           "test": "Does “She could be in transit” mean the speaker checked?",
-          "key": "只提出可能解释，没有声称核实过。"
+          "key": "只提出可能解释，没有声称核实过。",
+          "pattern": "[Person] could be [activity/place].",
+          "usageScene": "客户迟迟没回邮件，给急着催的同事一个可能的解释。",
+          "exampleZh": "客户可能正在出差。",
+          "pitfall": "could 表推测，别把行程当成已确认事实。",
+          "dialogue": [
+            {
+              "speaker": "Angela",
+              "line": "…it can still be realistic"
+            },
+            {
+              "speaker": "Angela",
+              "line": "because my husband could be at work."
+            }
+          ]
         },
         {
           "id": "s01e02-4",
@@ -227,7 +409,21 @@
           "example": "The scion of a banking family took the bus.",
           "tone": "后裔义带社会版人物特写的阶层色彩。",
           "test": "What does “a hotel scion” imply that “a hotel manager” doesn’t?",
-          "key": "前者指向家族资本或声望，未必担任管理职务。"
+          "key": "前者指向家族资本或声望，未必担任管理职务。",
+          "pattern": "The scion of [family] + [unexpected action].",
+          "usageScene": "给编辑写人物特写，用家世反衬日常出行。",
+          "exampleZh": "银行世家的继承人坐了公交车。",
+          "pitfall": "剧中大写 Scion 是车名，小写 scion 才指名门后裔。",
+          "dialogue": [
+            {
+              "speaker": "约会对象",
+              "line": "…totaling my Scion TC…"
+            },
+            {
+              "speaker": "Angela",
+              "line": "Oh, wow!"
+            }
+          ]
         },
         {
           "id": "s01e02-5",
@@ -239,7 +435,21 @@
           "example": "We did our due diligence before choosing a sitter.",
           "tone": "日常场合刻意正式，既能宽慰也能自我辩护。",
           "test": "Does “We did our due diligence” guarantee a good outcome?",
-          "key": "声称过程尽责，未保证结果。"
+          "key": "声称过程尽责，未保证结果。",
+          "pattern": "We did our due diligence before [doing X].",
+          "usageScene": "向伴侣解释请保姆之前已查过推荐信和经历。",
+          "exampleZh": "选保姆前，该做的功课我们都做了。",
+          "pitfall": "只随手看过一条评价就这样说，会夸大核查程度。",
+          "dialogue": [
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…do my due diligence"
+            },
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "on behalf of the parents."
+            }
+          ]
         },
         {
           "id": "s01e02-6",
@@ -251,7 +461,21 @@
           "example": "You can opt out of the team photo at any time.",
           "tone": "适合说明流程。掌权者还需交代退出有无代价。",
           "test": "Compare “Opt out by Friday” with “Opt in by Friday.” Who does nothing and still appears?",
-          "key": "前者默认参加，沉默者也会入镜。"
+          "key": "前者默认参加，沉默者也会入镜。",
+          "pattern": "You can opt out of [activity] at any time.",
+          "usageScene": "组织团建拍照，提前告诉同事可以选择不参加。",
+          "exampleZh": "团队合照随时都可以退出。",
+          "pitfall": "若有截止时间或退出成本，别承诺 at any time。",
+          "dialogue": [
+            {
+              "speaker": "Nathan",
+              "line": "…opt out, that's no problem at all."
+            },
+            {
+              "speaker": "家长",
+              "line": "I appreciate that."
+            }
+          ]
         }
       ],
       "questions": [
@@ -308,7 +532,21 @@
           "example": "Once the tabloids called him a gold digger, every gift looked suspicious.",
           "tone": "常带性别偏见。转述时明确是谁的判断。",
           "test": "How does “His relatives call her a gold digger” differ from “She is one”?",
-          "key": "把评价归还给亲属，叙述者没有替他们背书。"
+          "key": "把评价归还给亲属，叙述者没有替他们背书。",
+          "pattern": "Once [source] called [person] a gold digger, [consequence].",
+          "usageScene": "和朋友讨论八卦报道如何改变读者对礼物的看法。",
+          "exampleZh": "小报一说他图钱，每份礼物看着都可疑了。",
+          "pitfall": "这是带偏见的指控，转述要交代出处。",
+          "dialogue": [
+            {
+              "speaker": "Nathan",
+              "line": "…date a gold digger?"
+            },
+            {
+              "speaker": "Patrick",
+              "line": "Yeah."
+            }
+          ]
         },
         {
           "id": "s01e03-2",
@@ -320,7 +558,21 @@
           "example": "They’re out for publicity.",
           "tone": "指控性强，通常暗示公开理由只是借口。",
           "test": "Is “They stand to gain” equally accusatory?",
-          "key": "只陈述有获益可能，动机判断更弱。"
+          "key": "只陈述有获益可能，动机判断更弱。",
+          "pattern": "[They]’re out for [gain].",
+          "usageScene": "私下跟搭档分析某个合作方为什么热衷露脸。",
+          "exampleZh": "他们就是冲着曝光来的。",
+          "pitfall": "暗示对方另有所图，正式会议宜先问目标。",
+          "dialogue": [
+            {
+              "speaker": "Patrick",
+              "line": "…a gold digger"
+            },
+            {
+              "speaker": "Patrick",
+              "line": "out for money."
+            }
+          ]
         },
         {
           "id": "s01e03-3",
@@ -332,7 +584,21 @@
           "example": "The board is withholding approval pending a review.",
           "tone": "适合强调决定权，可能引出追责。",
           "test": "Change “Payment is delayed” to “Finance is withholding payment.” What changed?",
-          "key": "点出有意暂扣的主体，不再只报告状态。"
+          "key": "点出有意暂扣的主体，不再只报告状态。",
+          "pattern": "[Authority] is withholding [X] pending [review].",
+          "usageScene": "项目会上向申请人说明审批为何卡住。",
+          "exampleZh": "董事会在审查结束前暂不批准。",
+          "pitfall": "withholding 暗示有意暂扣，普通排队可说 still pending。",
+          "dialogue": [
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…withholding an inheritance"
+            },
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "he feels entitled to?"
+            }
+          ]
         },
         {
           "id": "s01e03-4",
@@ -344,7 +610,21 @@
           "example": "I want to honor that request, but I need both signatures.",
           "tone": "适合保留关系的拒绝前奏。",
           "test": "Has “I want to honor the original price” locked in the price?",
-          "key": "只承认意愿，仍需确认执行条件。"
+          "key": "只承认意愿，仍需确认执行条件。",
+          "pattern": "I want to honor [request], but I need [condition].",
+          "usageScene": "面对要求加急的客户，先表示理解再说明签字要求。",
+          "exampleZh": "我想照您的意思办，但两个人都得签字。",
+          "pitfall": "别让前半句听成已经批准，条件要紧接着说。",
+          "dialogue": [
+            {
+              "speaker": "扮演哥哥的演员",
+              "line": "I want to honor that,"
+            },
+            {
+              "speaker": "扮演哥哥的演员",
+              "line": "but also, I feel little bit uncomfortable…"
+            }
+          ]
         },
         {
           "id": "s01e03-5",
@@ -356,7 +636,21 @@
           "example": "I’d like the interview to be one and done.",
           "tone": "适合同辈谈负担，在哀悼场合替别人说显得轻率。",
           "test": "Would “one and done” reassure a patient about follow-up care?",
-          "key": "可能让人担心后续被放弃，须说明仅指某项操作。"
+          "key": "可能让人担心后续被放弃，须说明仅指某项操作。",
+          "pattern": "I’d like [process] to be one and done.",
+          "usageScene": "和招聘同事商量把多轮面谈合为一次。",
+          "exampleZh": "我希望面试一轮就搞定。",
+          "pitfall": "对候选人说可能像在承诺没有下一轮。",
+          "dialogue": [
+            {
+              "speaker": "Patrick",
+              "line": "…little spurts about it."
+            },
+            {
+              "speaker": "Patrick",
+              "line": "I want it to be one and done."
+            }
+          ]
         },
         {
           "id": "s01e03-6",
@@ -368,7 +662,21 @@
           "example": "The pilot ended in applause. We never heard from procurement again.",
           "tone": "句子越平，前面的成功叙事越显可疑。",
           "test": "Can a reviewer conclude that the brothers reconciled?",
-          "key": "不能，失联甚至不足以证明真实谈判发生。"
+          "key": "不能，失联甚至不足以证明真实谈判发生。",
+          "pattern": "[Great result]. We never heard from [party] again.",
+          "usageScene": "给同事讲试点后续，停一拍再交代采购方没回音。",
+          "exampleZh": "试点赢得满堂彩。采购部从此杳无音信。",
+          "pitfall": "对方只是暂时没回，用 haven’t heard back yet。",
+          "dialogue": [
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "I never heard from Patrick again."
+            },
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "Maybe for some, the rehearsal itself is enough."
+            }
+          ]
         }
       ],
       "questions": [
@@ -425,7 +733,21 @@
           "example": "Has anyone asked the subject whether she wants to take part?",
           "tone": "剧中课堂自定义称呼，日常不可直接当作通用表演术语。",
           "test": "What disappears when a neighbour becomes “my subject”?",
-          "key": "邻里之间相互承认的关系，以及对方是否知情的问题。"
+          "key": "邻里之间相互承认的关系，以及对方是否知情的问题。",
+          "pattern": "Has anyone asked [person] whether [choice]?",
+          "usageScene": "拍摄前问制片人，当事人是否愿意参与。",
+          "exampleZh": "有人问过拍摄对象本人想不想参加吗？",
+          "pitfall": "primary 是剧中课堂用语，日常可说 subject 或 participant。",
+          "dialogue": [
+            {
+              "speaker": "Nathan",
+              "line": "…pick a real person"
+            },
+            {
+              "speaker": "Nathan",
+              "line": "to become your primary."
+            }
+          ]
         },
         {
           "id": "s01e04-2",
@@ -437,7 +759,21 @@
           "example": "The shoppers were asked to observe staff discreetly.",
           "tone": "discreetly 强调不引人注意，未必意味着对方完全不知情。",
           "test": "Does “discreet observation” establish informed consent?",
-          "key": "没有说明被观察者获得了什么信息。"
+          "key": "没有说明被观察者获得了什么信息。",
+          "pattern": "[Observers] were asked to observe [group] discreetly.",
+          "usageScene": "培训会上向新督导说明神秘顾客如何观察服务。",
+          "exampleZh": "顾客受托不动声色地观察店员。",
+          "pitfall": "discreetly 只说低调，不能据此推断对方毫不知情。",
+          "dialogue": [
+            {
+              "speaker": "Nathan",
+              "line": "…secretly observe and interact with them,"
+            },
+            {
+              "speaker": "Nathan",
+              "line": "and find out as much as you can…"
+            }
+          ]
         },
         {
           "id": "s01e04-3",
@@ -449,7 +785,21 @@
           "example": "I didn’t want to hold up the line just to chat.",
           "tone": "北美口语里 line 很自然，hold up 更强调对后面人的影响。",
           "test": "Why might a cashier’s “Anything else?” end a conversation?",
-          "key": "按服务流程邀请最后一项需求，同时暗示该结账让位。"
+          "key": "按服务流程邀请最后一项需求，同时暗示该结账让位。",
+          "pattern": "I didn’t want to hold up the line just to [verb].",
+          "usageScene": "排队买午餐后，跟熟人解释刚才为何没多聊。",
+          "exampleZh": "我不想为了聊天耽误后面排队的人。",
+          "pitfall": "go through 是排完队办完事，hold up 才是耽搁队伍。",
+          "dialogue": [
+            {
+              "speaker": "Thomas",
+              "line": "…go through the line and then leave."
+            },
+            {
+              "speaker": "Nathan",
+              "line": "Right."
+            }
+          ]
         },
         {
           "id": "s01e04-4",
@@ -461,7 +811,21 @@
           "example": "Something felt off about the timing.",
           "tone": "可用作调查起点，正式指控仍需事实。",
           "test": "Why not write “The figures were fraudulent” at this stage?",
-          "key": "疑点尚未证实，更谈不上主观欺骗。"
+          "key": "疑点尚未证实，更谈不上主观欺骗。",
+          "pattern": "Something felt off about [detail].",
+          "usageScene": "复盘上线过程时，提醒同事再核对时间点。",
+          "exampleZh": "那个时机让我觉得有点不对劲。",
+          "pitfall": "这是直觉，不能拿来直接指控某个人。",
+          "dialogue": [
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…something felt off."
+            },
+            {
+              "speaker": "现场",
+              "line": "Yeah, so, how did it go?"
+            }
+          ]
         },
         {
           "id": "s01e04-5",
@@ -473,7 +837,21 @@
           "example": "I try to keep weekends free, in general.",
           "tone": "视停顿可听成软拒绝，别急着替对方宣布例外。",
           "test": "A junior says “I avoid those calls, in general.” What should a manager ask?",
-          "key": "先问这一次是否也不愿参加，给明确拒绝的空间。"
+          "key": "先问这一次是否也不愿参加，给明确拒绝的空间。",
+          "pattern": "I try to [habit], in general.",
+          "usageScene": "同事邀你周末加班时，先说通常的安排。",
+          "exampleZh": "一般来说，我尽量把周末空出来。",
+          "pitfall": "想明确拒绝这一次，还需直接说这周末没空。",
+          "dialogue": [
+            {
+              "speaker": "Thomas",
+              "line": "…lying to people, in general."
+            },
+            {
+              "speaker": "Nathan",
+              "line": "Yeah, neither do I."
+            }
+          ]
         },
         {
           "id": "s01e04-6",
@@ -485,7 +863,21 @@
           "example": "A change in perspective is easier when you own the edit.",
           "tone": "后半句适合评论，直接对同事说会像在质疑公正。",
           "test": "Who can afford a fresh start in a documentary edit?",
-          "key": "掌握剪辑权的人更能决定哪段经历算起点。"
+          "key": "掌握剪辑权的人更能决定哪段经历算起点。",
+          "pattern": "A change in perspective is easier when [condition].",
+          "usageScene": "跟影友聊纪录片剪辑权如何影响观众的看法。",
+          "exampleZh": "剪辑权在手，换个视角当然容易。",
+          "pitfall": "对剪辑师本人说，容易像在质疑其公正性。",
+          "dialogue": [
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…a change in perspective"
+            },
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "to make the world feel brand-new."
+            }
+          ]
         }
       ],
       "questions": [
@@ -542,7 +934,21 @@
           "example": "I put it down as an errand so nobody would ask.",
           "tone": "事后自述有坦白意味，对家人说可能加深不信任。",
           "test": "Why would a question about a lifeguard matter here?",
-          "key": "日常追问足以检验掩饰是否连贯。"
+          "key": "日常追问足以检验掩饰是否连贯。",
+          "pattern": "I put it down as [label] so [reason].",
+          "usageScene": "和朋友复盘惊喜派对，解释为何日历只写了出门办事。",
+          "exampleZh": "我把它记成跑腿办事，免得有人追问。",
+          "pitfall": "用于报销或考勤会像在承认虚报。",
+          "dialogue": [
+            {
+              "speaker": "Nathan",
+              "line": "…swimming lessons…"
+            },
+            {
+              "speaker": "Angela",
+              "line": "Okay, awesome. Have a great time."
+            }
+          ]
         },
         {
           "id": "s01e05-2",
@@ -554,7 +960,21 @@
           "example": "Luckily for my argument, I also edited the minutes.",
           "tone": "自嘲能揭露利益冲突，不能消除它。",
           "test": "Why does “I also wrote the minutes” undercut a claim of consensus?",
-          "key": "记录者可筛选哪些异议进入正式版本。"
+          "key": "记录者可筛选哪些异议进入正式版本。",
+          "pattern": "Luckily for [my case], I also [controlled X].",
+          "usageScene": "和熟悉的同事打趣，承认会议纪要也经自己编辑。",
+          "exampleZh": "巧了，会议纪要也是我编的，正好有利于我的论点。",
+          "pitfall": "涉及正式争议时，自嘲不能替代披露修改记录。",
+          "dialogue": [
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…he's not the director of this show."
+            },
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…I get to decide…"
+            }
+          ]
         },
         {
           "id": "s01e05-3",
@@ -566,7 +986,21 @@
           "example": "Who gets featured in the annual report?",
           "tone": "常用来追问可见度分配，未直接指控排斥。",
           "test": "How is being featured different from being included?",
-          "key": "被纳入可能只是出现，被重点呈现意味着额外注意力。"
+          "key": "被纳入可能只是出现，被重点呈现意味着额外注意力。",
+          "pattern": "Who gets featured in [publication]?",
+          "usageScene": "年报选题会上问编辑，哪些团队能获得版面。",
+          "exampleZh": "谁能在年报里露脸？",
+          "pitfall": "问的是谁被重点呈现，普通提及可用 mentioned。",
+          "dialogue": [
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…which religion gets featured."
+            },
+            {
+              "speaker": "现场",
+              "line": "Jews?"
+            }
+          ]
         },
         {
           "id": "s01e05-4",
@@ -578,7 +1012,21 @@
           "example": "Let’s get our facts straight before the hearing.",
           "tone": "正式场合用 facts 比 story 少一点共谋感。",
           "test": "Why might “get our stories straight” alarm an auditor?",
-          "key": "复数说法暗示不同证词需先统一，可能损害独立性。"
+          "key": "复数说法暗示不同证词需先统一，可能损害独立性。",
+          "pattern": "Let’s get our facts straight before [event].",
+          "usageScene": "听证前提醒同伴逐项核对日期和证据。",
+          "exampleZh": "听证前，咱们先把事实弄准确。",
+          "pitfall": "换成 get our story straight 容易让人联想到串供。",
+          "dialogue": [
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…Adam had his story straight"
+            },
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "if Angela asked him any questions."
+            }
+          ]
         },
         {
           "id": "s01e05-5",
@@ -590,7 +1038,21 @@
           "example": "Trust is a cornerstone of the partnership.",
           "tone": "一般场合用 a cornerstone，原表达带明显的经文语感。",
           "test": "What shifts between “a shared value” and “the cornerstone”?",
-          "key": "从可并列的一项原则转为支撑全局的前提。"
+          "key": "从可并列的一项原则转为支撑全局的前提。",
+          "pattern": "[X] is a cornerstone of [Y].",
+          "usageScene": "与合作伙伴回顾长期合作靠什么维系。",
+          "exampleZh": "信任是这段合作关系的一块基石。",
+          "pitfall": "一般商务交流用 a cornerstone，chief cornerstone 有经文色彩。",
+          "dialogue": [
+            {
+              "speaker": "Angela",
+              "line": "…chief cornerstone."
+            },
+            {
+              "speaker": "Miriam",
+              "line": "…Forget about it."
+            }
+          ]
         },
         {
           "id": "s01e05-6",
@@ -602,7 +1064,21 @@
           "example": "That’s quite a speech. Who made this pie?",
           "tone": "亲友餐桌可用，正式问答会被听作闪避。",
           "test": "Does complimenting dessert signal disagreement?",
-          "key": "只能说没有接续原题，赞同与否仍悬而未决。"
+          "key": "只能说没有接续原题，赞同与否仍悬而未决。",
+          "pattern": "[Brief acknowledgment]. Who made [dish]?",
+          "usageScene": "家宴上亲友长篇发言后，顺势把话题带回餐桌。",
+          "exampleZh": "好一番演说。这派是谁做的呀？",
+          "pitfall": "正式问答时突然夸食物会显得刻意回避。",
+          "dialogue": [
+            {
+              "speaker": "现场",
+              "line": "These doughnuts are delicious."
+            },
+            {
+              "speaker": "Miriam",
+              "line": "…sufganiyot."
+            }
+          ]
         }
       ],
       "questions": [
@@ -659,7 +1135,21 @@
           "example": "We need more background for the café scene.",
           "tone": "片场简略说法，日常活动中这样称呼来宾很失礼。",
           "test": "What gets lost when guests become background?",
-          "key": "宾客应有的回应和参与被降成画面填充。"
+          "key": "宾客应有的回应和参与被降成画面填充。",
+          "pattern": "We need more background for [scene].",
+          "usageScene": "在片场对选角助理说，咖啡馆这一幕还缺群演。",
+          "exampleZh": "咖啡馆这场戏还得多找些群演。",
+          "pitfall": "离开片场容易被理解成背景资料，改用 extras 更清楚。",
+          "dialogue": [
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…background actors…"
+            },
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…union rules prohibit extras from speaking."
+            }
+          ]
         },
         {
           "id": "s01e06-2",
@@ -671,7 +1161,21 @@
           "example": "We can add applause in post. The speaker still has to face the room.",
           "tone": "in post 是制作行业口语，后一句把成本转回现场的人。",
           "test": "Who benefits from a laugh track added later?",
-          "key": "主要改变观众的体验，现场表演者当时得不到回应。"
+          "key": "主要改变观众的体验，现场表演者当时得不到回应。",
+          "pattern": "We can add [effect] in post. [Live constraint].",
+          "usageScene": "录节目时提醒导演，后期声音帮不到现场演讲者。",
+          "exampleZh": "掌声可以后期加，台上的人还得自己面对全场。",
+          "pitfall": "圈外人未必懂 in post，可说 during editing。",
+          "dialogue": [
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "…they add fake party chatter"
+            },
+            {
+              "speaker": "Nathan · 旁白",
+              "line": "in post-production."
+            }
+          ]
         },
         {
           "id": "s01e06-3",
@@ -683,7 +1187,21 @@
           "example": "She knows it’s a game. She still misses her teammate.",
           "tone": "适合承认感受，避免替孩子下心理诊断。",
           "test": "Does using “pretend” settle whether a child is attached?",
-          "key": "只能说明会使用角色标签，不能证明没有依恋。"
+          "key": "只能说明会使用角色标签，不能证明没有依恋。",
+          "pattern": "[Person] knows it’s a game. [Person] still [feels X].",
+          "usageScene": "向教练解释孩子知道是游戏，也依旧想念队友。",
+          "exampleZh": "她知道这是游戏，可她还是会想队友。",
+          "pitfall": "别用 pretend 修饰感受，扮演的身份和真实情绪要分开。",
+          "dialogue": [
+            {
+              "speaker": "Amber（转述）",
+              "line": "…pretend daddy gonna be there?"
+            },
+            {
+              "speaker": "Amber（转述）",
+              "line": "My pretend daddy loves me."
+            }
+          ]
         },
         {
           "id": "s01e06-4",
@@ -695,7 +1213,21 @@
           "example": "We’re just colleagues outside the project.",
           "tone": "划界有效，但可能贬低对方珍视的关系。",
           "test": "What work does “just” do in “just a game”?",
-          "key": "要求对方降低事件分量，有时也抹去了真实感受。"
+          "key": "要求对方降低事件分量，有时也抹去了真实感受。",
+          "pattern": "We’re just [relationship] outside [setting].",
+          "usageScene": "同事误会你和搭档私交很深，私下澄清关系。",
+          "exampleZh": "出了这个项目，我们就只是同事。",
+          "pitfall": "当着搭档强调 just，可能像在否认情谊。",
+          "dialogue": [
+            {
+              "speaker": "Nathan",
+              "line": "…we're just friends, right?"
+            },
+            {
+              "speaker": "Remy",
+              "line": "We're just friends."
+            }
+          ]
         },
         {
           "id": "s01e06-5",
@@ -707,7 +1239,21 @@
           "example": "You know you can leave, right?",
           "tone": "语调和权力关系决定它像关心还是催人点头。",
           "test": "Replace “You understand, right?” with an open question.",
-          "key": "可问 What do you think happens next? 让对方自己说明。"
+          "key": "可问 What do you think happens next? 让对方自己说明。",
+          "pattern": "You know [choice], right?",
+          "usageScene": "活动拖晚了，悄声提醒新人可以先走。",
+          "exampleZh": "你知道可以先走的，对吧？",
+          "pitfall": "上级连问 right 可能迫使对方点头，记得留出回应时间。",
+          "dialogue": [
+            {
+              "speaker": "Nathan",
+              "line": "Right?"
+            },
+            {
+              "speaker": "Nathan",
+              "line": "Does that make sense?"
+            }
+          ]
         },
         {
           "id": "s01e06-6",
@@ -719,7 +1265,21 @@
           "example": "I thought you were chairing this meeting.",
           "tone": "可礼貌纠偏，重读 you 时责问感增强。",
           "test": "Why is “I thought we agreed” sharper than “Did we agree?”",
-          "key": "前者把共识当成既有前提，让对方解释为何偏离。"
+          "key": "前者把共识当成既有前提，让对方解释为何偏离。",
+          "pattern": "I thought you were [role / doing X].",
+          "usageScene": "开会没人主持时，向原定主持人核对分工。",
+          "exampleZh": "我还以为这场会是你主持呢。",
+          "pitfall": "重读 you 容易像在追责，可接一句询问是否临时换人。",
+          "dialogue": [
+            {
+              "speaker": "孩子",
+              "line": "Wait, I thought you were my mom."
+            },
+            {
+              "speaker": "Nathan",
+              "line": "No. I'm your dad."
+            }
+          ]
         }
       ],
       "questions": [

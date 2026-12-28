@@ -8,6 +8,7 @@ type Scene = NonNullable<Content["culture"]> & {
 export function sceneContent(
   title: string,
   { id, word, meaning, example, ...culture }: Scene,
+  photo?: string,
 ): Content {
   return {
     id: "culture:" + title + ":" + id,
@@ -15,6 +16,7 @@ export function sceneContent(
     meaning,
     example,
     culture,
+    ...(photo ? { photo } : {}),
     source: { id: title, title },
     version: 1,
     phonetic: "",

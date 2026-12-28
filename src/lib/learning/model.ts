@@ -13,6 +13,11 @@ export type Content = {
   photo?: string;
   mined?: boolean;
   culture?: {
+    pattern?: string;
+    usageScene?: string;
+    exampleZh?: string;
+    pitfall?: string;
+    dialogue?: { speaker: string; line: string }[];
     scene: string;
     literal: string;
     tone: string;

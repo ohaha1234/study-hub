@@ -1510,3 +1510,25 @@ body:has(.reader) .toast {
   -webkit-user-select: text;
   user-select: text;
 }
+@media (min-width: 761px) {
+  .reader > select {
+    left: calc(50% - 230px);
+    width: auto;
+    min-width: 150px;
+    padding: 6px 26px 6px 10px;
+  }
+}
+.local-shot {
+  max-height: 260px;
+  margin: 10px auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.review-example {
+  border-left: 2px solid var(--gold);
+  padding-left: 14px;
+}
+.review-example p:last-child {
+  margin-top: 8px;
+  font-size: 14px;
+}

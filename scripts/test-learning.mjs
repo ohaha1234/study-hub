@@ -400,3 +400,50 @@ test("V6: notes and wishes merge without losing local edits or legacy data", () 
   d.wishes[0].title = " ";
   assert.throws(() => inspect(backup(d), empty()));
 });
+
+test("V6.1: all forty scenes retain identity and structured transfer cues", () => {
+  const ids = [
+    "door",
+    "gamble",
+    "kidding",
+    "blog",
+    "pulp",
+    "shutdown",
+    "chest",
+    "trivia",
+    "sacred",
+    "eat",
+  ];
+  for (let ep = 2; ep <= 6; ep++)
+    for (let i = 1; i <= 6; i++) ids.push("s01e0" + ep + "-" + i);
+  const rows = [pack, ...pack.episodes].flatMap((p) => p.cards);
+  assert.deepEqual(
+    rows.map((c) => c.id),
+    ids,
+  );
+  for (const row of rows) {
+    const { culture } = sceneContent("episode", row);
+    for (const k of ["pattern", "usageScene", "exampleZh", "pitfall"])
+      assert.ok(culture[k].trim());
+    assert.notEqual(culture.usageScene, culture.pitfall);
+    assert.ok(culture.dialogue.length >= 2 && culture.dialogue.length <= 4);
+    for (const { speaker, line } of culture.dialogue)
+      assert.ok(speaker.trim() && line.trim());
+  }
+});
+test("V6.1: old and new cards round trip with only local media references", () => {
+  const c = sceneContent(pack.title, pack.cards[0], "culture-photo:door");
+  const d = collect(empty(), c);
+  const file = JSON.parse(JSON.stringify(backup(d)));
+  assert.deepEqual(file.attachments, []);
+  assert.deepEqual(inspect(file, empty()).data, d);
+  for (const k of ["pattern", "usageScene", "exampleZh", "pitfall", "dialogue"])
+    delete c.culture[k];
+  c.culture.dialogue = [{ speaker: "", line: "" }];
+  assert.throws(() => inspect(backup(d), empty()));
+  delete c.culture.dialogue;
+  delete c.photo;
+  assert.deepEqual(inspect(backup(d), empty()).data, d);
+  c.photo = "data:image/jpeg;base64,AAAA";
+  assert.throws(() => inspect(backup(d), empty()));
+});

@@ -1,5 +1,5 @@
 let connection: Promise<IDBDatabase> | undefined;
-async function access(id: string, file?: Blob) {
+async function database() {
   const db = await (connection ??= new Promise<IDBDatabase>(
     (resolve, reject) => {
       const r = indexedDB.open("study-hub-media", 1);
@@ -11,8 +11,15 @@ async function access(id: string, file?: Blob) {
       r.onsuccess = () => resolve(r.result);
     },
   ));
+  return db;
+}
+async function access(id: string, file?: Blob) {
+  const db = await database();
   return new Promise<Blob>((resolve, reject) => {
-    const tx = db.transaction("files", file ? "readwrite" : "readonly"),
+    const tx = db.transaction(
+        "files",
+        file === undefined ? "readonly" : "readwrite",
+      ),
       store = tx.objectStore("files");
     const r = file ? store.put(file, id) : store.get(id);
     tx.oncomplete = () =>
@@ -43,3 +50,13 @@ export async function media(id: string) {
   return urls.get(id)!;
 }
 export const put = (id: string, file: Blob) => access(id, file);
+export const removeFile = async (id: string) => {
+  const db = await database();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction("files", "readwrite");
+    tx.objectStore("files").delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(tx.error);
+  });
+};
+export const localBlob = (id: string) => access(id);

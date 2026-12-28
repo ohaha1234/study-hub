@@ -12,7 +12,8 @@ import {
 } from "@/lib/learning/culture";
 import type { Content, Library } from "@/lib/learning/model";
 import { read, write } from "@/lib/storage/learning";
-import { put } from "@/lib/storage/files";
+import Voice, { Compare } from "./voice";
+import { put, removeFile } from "@/lib/storage/files";
 import { Modal, report, toast, useList } from "../ui";
 import { usePlayer } from "../player";
 import Photo from "../photo";
@@ -24,7 +25,8 @@ const episodes = [
 const draftKey = "study-hub:mines";
 function save(c: Content, known = false) {
   const db = read();
-  write(collect(db, c, known), db);
+  const photo = localStorage.getItem("study-hub:photo:" + c.id);
+  write(collect(db, photo ? { ...c, photo } : c, known), db);
 }
 function Actions({ c, items }: { c: Content; items: Content[] }) {
   const current = items.find((x) => x.id === c.id);
@@ -51,6 +53,158 @@ function Actions({ c, items }: { c: Content; items: Content[] }) {
   );
 }
 
+function video(title: string, query: string) {
+  return (
+    "https://www.youtube.com/results?search_query=" +
+    encodeURIComponent(title.replace(" · ", " ") + " " + query)
+  );
+}
+function SceneTools({ c, photo }: { c: Content; photo?: string }) {
+  const player = usePlayer();
+  const index = "study-hub:photo:" + c.id,
+    key = "culture-photo:" + c.id;
+  const [local, set] = useState<string>(),
+    [revision, refresh] = useState(0),
+    [busy, wait] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const current = local || photo;
+  useEffect(() => {
+    set(localStorage.getItem(index) || undefined);
+  }, [index]);
+  async function update(file: File | null) {
+    if (busy) return;
+    if (file && !file.type.startsWith("image/")) return toast("请选择图片文件");
+    wait(true);
+    try {
+      if (file) {
+        await put(key, await compress(file));
+        localStorage.setItem(index, key);
+      } else {
+        await removeFile(key);
+        localStorage.removeItem(index);
+      }
+      set(file ? key : undefined);
+      refresh((v) => v + 1);
+      const db = read(),
+        next = structuredClone(db);
+      const row = next.contents.find((x) => x.id === c.id);
+      if (row) {
+        if (file) row.photo = key;
+        else delete row.photo;
+        write(next, db);
+      }
+    } catch (e) {
+      report(e);
+    } finally {
+      wait(false);
+    }
+  }
+  const lines = c.culture!.dialogue!;
+  return (
+    <>
+      <div className="scene-links">
+        <details>
+          <summary>前后文微对白</summary>
+          <div className="exchange">
+            {lines.map(({ speaker, line }, i) => (
+              <p key={i}>
+                <small>{speaker}</small> {line}
+              </p>
+            ))}
+            <button
+              onClick={() => player.speak(lines.map((x) => x.line).join(" "))}
+            >
+              <Volume2 size={16} />
+              整段朗读
+            </button>
+          </div>
+        </details>
+        <a
+          target="_blank"
+          rel="noreferrer"
+          href={video(c.source.title, '"' + c.word + '"')}
+        >
+          找这幕画面 ↗
+        </a>
+      </div>
+      <Photo key={revision} id={current} inline />
+      <div className="tools shot-tools">
+        <input
+          hidden
+          ref={input}
+          type="file"
+          accept="image/*"
+          aria-label="选择本机剧照"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) update(f);
+            e.target.value = "";
+          }}
+        />
+        <button
+          disabled={busy}
+          onClick={() => input.current?.click()}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            const file = e.dataTransfer.files[0];
+            if (file) update(file);
+          }}
+          onPaste={(e) => {
+            const file = Array.from(e.clipboardData.files).find((f) =>
+              f.type.startsWith("image/"),
+            );
+            if (file) {
+              e.preventDefault();
+              update(file);
+            }
+          }}
+        >
+          {busy ? "处理中…" : current ? "替换剧照" : "贴本机剧照"}{" "}
+          <small>选图 / 拖入 / ⌘V</small>
+        </button>
+        {current && (
+          <button disabled={busy} onClick={() => update(null)}>
+            清除剧照
+          </button>
+        )}
+      </div>
+      <Compare id={c.id} sample={c.word} />
+    </>
+  );
+}
+function Challenge({ pack }: { pack: (typeof episodes)[number] }) {
+  const [i, select] = useState(0);
+  const card = pack.cards[i];
+  return (
+    <section className="panel challenge space-y-3">
+      <div className="eyebrow">SUBTEXT · 即兴回应</div>
+      <h2>30 秒语用接招</h2>
+      <div className="tools">
+        <button onClick={() => select((i + 1) % pack.cards.length)}>
+          下一题 · {i + 1}/{pack.cards.length}
+        </button>
+        <button
+          onClick={() =>
+            select(
+              (i + 1 + Math.floor(Math.random() * (pack.cards.length - 1))) %
+                pack.cards.length,
+            )
+          }
+        >
+          随机抽题
+        </button>
+      </div>
+      <p className="text-lg">{card.test}</p>
+      <small>用英语接一句，再解释你的语气。回放后对照自评。</small>
+      <Voice key={card.id} id={"challenge:" + card.id} target={30} />
+      <details key={"answer:" + card.id}>
+        <summary>揭示参考拆解</summary>
+        <p>{card.key}</p>
+      </details>
+    </section>
+  );
+}
 function Reflection({
   items,
   pack,
@@ -60,16 +214,49 @@ function Reflection({
 }) {
   const noteKey = "study-hub:note:" + pack.title;
   const [note, set] = useState("");
+  const [target, choose] = useState(60);
+  async function critique() {
+    const promptText = [
+      pack.title,
+      ...pack.questions,
+      "我的回答",
+      note,
+      "请按 C1→C2 标准点评英文口语。结合题目指出论证、搭配、语域和潜台词上最值得改的三处，逐句给出北美自然口语替代和理由，再给一道追问。仅凭文本不要推断发音或停顿。",
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(promptText);
+      toast("已复制题目和回答");
+    } catch {
+      prompt("复制以下内容", promptText);
+    }
+  }
   useEffect(() => set(localStorage.getItem(noteKey) || ""), []);
   return (
     <section className="panel essay space-y-4">
       <div className="eyebrow">AFTER THE SHOW</div>
-      <h2>1 分钟观后锐评</h2>
+      <h2>{target} 秒观后锐评</h2>
       {pack.questions.map((q, i) => (
         <p key={q}>
           {i + 1}. {q}
         </p>
       ))}
+      <div className="tools">
+        {[30, 60, 90].map((t) => (
+          <button
+            className="chip"
+            key={t}
+            aria-pressed={target === t}
+            onClick={() => choose(t)}
+          >
+            {t} 秒
+          </button>
+        ))}
+      </div>
+      <Voice
+        id={"essay:" + pack.title}
+        target={target}
+        onText={(text) => set((n) => (n + " " + text).trim())}
+      />
       <textarea
         value={note}
         onChange={(e) => set(e.target.value)}
@@ -87,6 +274,13 @@ function Reflection({
         }}
       >
         保存本集笔记
+      </button>
+      <button
+        className="action ml-2"
+        disabled={!note.trim()}
+        onClick={critique}
+      >
+        复制给 AI 点评
       </button>
       <h3>Register Shift · 同一个观点</h3>
       <p>{pack.point}</p>
@@ -119,6 +313,7 @@ function Reflection({
               {after}
             </p>
             <small>{r.tone}</small>
+            <Compare id={c.id} sample={r.example} />
             <Actions c={c} items={items} />
           </div>
         );
@@ -451,7 +646,26 @@ export default function Culture({ mining }: { mining: boolean }) {
             </div>
             <Wishes />
           </div>
-          <small>词条摘自本集对白 · 场景解读、迁移例句与语域练习为原创</small>
+          <div className="tools episode-tools">
+            <a
+              href="https://www.youtube.com/watch?v=2fjPFt8cpic"
+              target="_blank"
+              rel="noreferrer"
+            >
+              ▶ HBO 第一季预告
+            </a>
+            <a
+              href={video(pack.title, pack.episode + " HBO")}
+              target="_blank"
+              rel="noreferrer"
+            >
+              找本集片段 ↗
+            </a>
+            <a href="#speaking">开口练习 ↓</a>
+          </div>
+          <small>
+            对白及旁白为节选，省略处以 … 标注。解读和迁移练习为原创。
+          </small>
           {scenes.map((c, i) => (
             <article className="panel scene" key={c.id}>
               <header>
@@ -476,9 +690,32 @@ export default function Culture({ mining }: { mining: boolean }) {
               <p>{c.meaning}</p>
               <div className="transfer">
                 <h4>换场景怎么用</h4>
-                <p>{c.example}</p>
-                <small>{c.culture!.tone}</small>
+                <dl>
+                  <dt>套用句式</dt>
+                  <dd lang="en">{c.culture!.pattern}</dd>
+                  <dt>适用场景</dt>
+                  <dd>{c.culture!.usageScene}</dd>
+                  <dt>迁移例句</dt>
+                  <dd>
+                    <div className="spoken">
+                      <span lang="en">{c.example}</span>
+                      <button
+                        aria-label="朗读迁移例句"
+                        onClick={() => player.speak(c.example)}
+                      >
+                        <Volume2 size={18} />
+                      </button>
+                    </div>
+                    <small>{c.culture!.exampleZh}</small>
+                  </dd>
+                  <dt>避坑提醒</dt>
+                  <dd>{c.culture!.pitfall}</dd>
+                </dl>
               </div>
+              <SceneTools
+                c={c}
+                photo={items.find((x) => x.id === c.id)?.photo}
+              />
               <Actions c={c} items={items} />
             </article>
           ))}
@@ -496,7 +733,10 @@ export default function Culture({ mining }: { mining: boolean }) {
               </a>
             ))}
           </details>
-          <Reflection key={pack.title} pack={pack} items={items} />
+          <div id="speaking" key={pack.title} className="space-y-4">
+            <Reflection pack={pack} items={items} />
+            <Challenge pack={pack} />
+          </div>
         </>
       )}
     </div>

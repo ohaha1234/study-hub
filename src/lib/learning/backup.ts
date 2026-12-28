@@ -117,6 +117,22 @@ export function inspect(file: ReturnType<typeof backup>, local: Library) {
         ) &&
         Number.isInteger(c.version) &&
         c.version > 0 &&
+        (c.photo === undefined ||
+          (str(c.photo) && !/^(data|blob):/i.test(c.photo))) &&
+        (!c.culture ||
+          [
+            c.culture.pattern,
+            c.culture.usageScene,
+            c.culture.exampleZh,
+            c.culture.pitfall,
+          ].every((v) => v === undefined || str(v))) &&
+        (c.culture?.dialogue === undefined ||
+          (Array.isArray(c.culture.dialogue) &&
+            c.culture.dialogue.length >= 2 &&
+            c.culture.dialogue.length <= 4 &&
+            c.culture.dialogue.every(
+              (d) => str(d?.speaker) && str(d?.line),
+            ))) &&
         (!c.audio || c.audio === "speech") &&
         (c.known === undefined || typeof c.known === "boolean"),
     );

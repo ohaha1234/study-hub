@@ -1,4 +1,6 @@
 "use client";
+import pack from "../../../data/culture-packs.json";
+import { sceneContent } from "@/lib/learning/culture";
 import Photo from "../photo";
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
@@ -90,6 +92,15 @@ function Summary({ db, now }: { db: Library; now: Date }) {
     </>
   );
 }
+// Resolve V6 fields at display time without changing saved progress or backup identity.
+const scenes = new Map(
+  [pack, ...pack.episodes].flatMap((p) =>
+    p.cards.map((row) => {
+      const c = sceneContent(p.title, row);
+      return [c.id, c.culture] as const;
+    }),
+  ),
+);
 function Practice({
   db,
   p,
@@ -100,7 +111,10 @@ function Practice({
   sessionId: string;
 }) {
   const card = db.cards.find((c) => c.id === p.cardId)!,
-    c = db.contents.find((x) => x.id === card.contentId)!,
+    saved = db.contents.find((x) => x.id === card.contentId)!,
+    c = saved.culture
+      ? { ...saved, culture: { ...scenes.get(saved.id), ...saved.culture } }
+      : saved,
     promptText = c.culture?.test || (c.mined ? c.word : c.example || c.word),
     listen = card.direction === "listening",
     player = usePlayer();
@@ -235,13 +249,25 @@ function Practice({
                 <small>{c.culture.scene}</small>
                 <p>{c.culture.literal}</p>
                 <p>{c.meaning}</p>
-                <p>{c.example}</p>
-                <small>{c.culture.tone}</small>
+                <div className="review-example">
+                  {c.culture.pattern && (
+                    <small>套用句式 · {c.culture.pattern}</small>
+                  )}
+                  <p>{c.example}</p>
+                  {c.culture.exampleZh && <small>{c.culture.exampleZh}</small>}
+                  <p>
+                    {c.culture.pitfall
+                      ? "避坑提醒 · " + c.culture.pitfall
+                      : c.culture.tone}
+                  </p>
+                </div>
               </>
             ) : (
               <h2>{c.meaning}</h2>
             )}
-            {c.photo && <Photo key={c.photo} id={c.photo} />}
+            {c.photo && (
+              <Photo key={c.photo} id={c.photo} inline={!!c.culture} />
+            )}
             <small>{c.source.title}</small>
             {input && <p>你的回答 · {input}</p>}
           </div>
