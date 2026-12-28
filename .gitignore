@@ -1,0 +1,11 @@
+.next
+.local
+.tmp
+.npm-cache
+node_modules
+.env*
+data/*.json
+uploads/
+feedback/*.md
+public/pdf*
+test-results/
