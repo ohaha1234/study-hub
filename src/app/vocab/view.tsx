@@ -1,4 +1,5 @@
 "use client";
+import Photo from "../photo";
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { Layers, Volume2, Undo2 } from "lucide-react";
@@ -100,6 +101,7 @@ function Practice({
 }) {
   const card = db.cards.find((c) => c.id === p.cardId)!,
     c = db.contents.find((x) => x.id === card.contentId)!,
+    promptText = c.culture?.test || (c.mined ? c.word : c.example || c.word),
     listen = card.direction === "listening",
     player = usePlayer();
   const [input, type] = useState(""),
@@ -166,25 +168,31 @@ function Practice({
     <section className="panel review space-y-4">
       <header>
         <small>
-          {listen ? "听音辨义 · 系统朗读" : "看词释义"} ·{" "}
-          {p.state === "new" ? "初学" : "复习"} · 自评
+          {listen
+            ? "听音辨义 · 系统朗读"
+            : c.culture
+              ? "换场景 · 判断言外之意及语气"
+              : "看词释义"}{" "}
+          · {p.state === "new" ? "初学" : "复习"} · 自评
         </small>
         {!reveal && <button onClick={() => commit("none")}>跳过</button>}
       </header>
       <div className="text-center space-y-3">
-        {(!listen || reveal) && <h1>{c.word}</h1>}
+        {((!listen && !c.culture) || reveal) && <h1>{c.word}</h1>}
         <button
           className="action"
           onClick={() =>
-            player.speak(listen && !reveal ? c.word : c.example, () =>
+            player.speak(listen && !reveal ? c.word : promptText, () =>
               markHeard(true),
             )
           }
         >
           <Volume2 />
-          {listen && !reveal ? "播放单词" : "朗读原句"}
+          {listen && !reveal ? "播放单词" : c.culture ? "朗读新句" : "朗读原句"}
         </button>
-        {(!listen || reveal) && <p className="text-lg">{c.example}</p>}
+        {(!listen || reveal) && (
+          <p className="text-lg">{c.culture?.test || c.example}</p>
+        )}
       </div>
       {!reveal ? (
         <>
@@ -221,7 +229,19 @@ function Practice({
         <>
           <div className="space-y-2">
             <small>{c.phonetic}</small>
-            <h2>{c.meaning}</h2>
+            {c.culture ? (
+              <>
+                <h3>{c.culture.key}</h3>
+                <small>{c.culture.scene}</small>
+                <p>{c.culture.literal}</p>
+                <p>{c.meaning}</p>
+                <p>{c.example}</p>
+                <small>{c.culture.tone}</small>
+              </>
+            ) : (
+              <h2>{c.meaning}</h2>
+            )}
+            {c.photo && <Photo key={c.photo} id={c.photo} />}
             <small>{c.source.title}</small>
             {input && <p>你的回答 · {input}</p>}
           </div>

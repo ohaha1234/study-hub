@@ -15,6 +15,7 @@ execFileSync(process.execPath, [
   "--outDir",
   ".tmp/tests",
   "src/lib/learning/backup.ts",
+  "src/lib/learning/culture.ts",
 ]);
 const require = createRequire(import.meta.url);
 const { empty, add, defaults } = require("../.tmp/tests/model.js");
@@ -198,4 +199,141 @@ test("7th day coverage excludes assisted then corrected", () => {
   const result = stats(d, later(8 * DAY), zone);
   assert.deepEqual(result.delayed, { n: 8, correct: 6 });
   assert.equal(result.eligible, 10);
+});
+const {
+  sceneContent,
+  collect,
+  preflight,
+  importBatch,
+  undoBatch,
+} = require("../.tmp/tests/culture.js");
+const pack = require("../data/culture-packs.json");
+test("culture: independent transfer prompt, known exclusion, FSRS and backup", () => {
+  assert.equal(new Set(pack.cards.map((c) => c.id)).size, 10);
+  for (const row of pack.cards) {
+    const c = sceneContent(pack.title, row);
+    assert(c.culture.key && c.culture.test !== c.example);
+    const d = collect(empty(), c);
+    const cardId = queue(d, now, zone).items[0].cardId;
+    const reviewed = submit(d, { ...attempt(1), cardId });
+    assert.equal(reviewed.progress[0].dueAt, later(3 * DAY).toISOString());
+    assert.deepEqual(collect(reviewed, c), reviewed);
+    assert.equal(
+      queue(collect(reviewed, c, true), later(3 * DAY), zone).items.length,
+      0,
+    );
+    assert.deepEqual(inspect(backup(reviewed), empty()).data.contents[0], c);
+  }
+});
+test("preflight UTF-8, quoted CSV, JSON aliases, batch boundaries and history", () => {
+  const original = submit(fixture(), attempt(1));
+  const csv =
+    '\ufeffphrase,translation,context,title\r\n Test0 ,DEMO,x,y\r\n"Fine, then",好吧,"Say ""ok""\nnow",show\r\n,missing,x,y\r\na,b\r\n"unfinished';
+  const plan = preflight(csv, "a.csv", original);
+  assert.deepEqual(
+    [plan.fresh.length, plan.duplicates.length, plan.bad.length],
+    [1, 1, 3],
+  );
+  assert.equal(plan.fresh[0].example, 'Say "ok"\nnow');
+  const first = importBatch(original, plan);
+  const json = JSON.stringify([
+    { term: "fine,  then", note: "好吧" },
+    { expression: "fine, then", meaning: "随便" },
+    { word: "FINE, THEN", meaning: "随便" },
+    null,
+    {},
+  ]);
+  const p = preflight(json, "b.json", first);
+  assert.deepEqual(
+    [p.fresh.length, p.duplicates.length, p.bad.length, p.multiple.length],
+    [1, 2, 2, 1],
+  );
+  const second = importBatch(first, p);
+  const reviewed = submit(second, {
+    ...attempt(2),
+    cardId: second.cards.at(-1).id,
+  });
+  assert.deepEqual(
+    importBatch(reviewed, preflight(json, "x.json", reviewed)),
+    reviewed,
+  );
+  assert.deepEqual(undoBatch(reviewed), first);
+  assert.deepEqual(undoBatch(first), original);
+  assert.deepEqual(
+    undoBatch(submit(first, attempt(3, 0, "hard", later(3 * DAY)))),
+    submit(original, attempt(3, 0, "hard", later(3 * DAY))),
+  );
+});
+test("Language Reactor TSV and nested word/phrase JSON", () => {
+  const phrase = {
+    subtitles: [null, "How so?"],
+    hTranslations: [null, "怎么说？"],
+    reference: { diocoDocName: "Show" },
+  };
+  const rows = [
+    { itemType: "PHRASE", context: { phrase } },
+    {
+      itemType: "WORD",
+      word: { text: "so" },
+      wordTranslationsArr: ["如此"],
+      context: { phrase },
+    },
+  ];
+  const p = preflight(JSON.stringify(rows), "a.json", empty());
+  assert.deepEqual(
+    p.fresh.map((c) => [c.word, c.meaning, c.source.title]),
+    [
+      ["How so?", "怎么说？", "Show"],
+      ["so", "如此", "Show"],
+    ],
+  );
+  const d = importBatch(empty(), p);
+  assert.equal(
+    preflight("WORD\tHow so?\t怎么说？\tso\tso\tADV\tC1\t如此", "a.csv", d)
+      .duplicates.length,
+    1,
+  );
+});
+test("current Reactor key prefix, phrase subtitle and embedded audio reference", () => {
+  const csv = [
+    "WORD|demo|en",
+    "WORD",
+    "A demo.",
+    "一个示范",
+    "demo",
+    "demo",
+    "NOUN",
+    "C1",
+    "示范",
+    "YOUTUBE",
+    "en",
+    "zh",
+    "",
+    "",
+    "",
+    "",
+    "Video",
+  ].join("\t");
+  const p = preflight(csv, "reactor.csv", empty());
+  assert.deepEqual(
+    p.fresh.map((c) => [c.word, c.meaning, c.source.title]),
+    [["demo", "示范", "Video"]],
+  );
+  const json = JSON.stringify([
+    {
+      itemType: "PHRASE",
+      key: "abc",
+      audio: { dataURL: "data:audio/mpeg;base64,AAAA" },
+      context: {
+        phrase: {
+          subtitles: { 1: "That's it." },
+          mTranslations: { 1: "就是这样" },
+        },
+      },
+    },
+  ]);
+  assert.equal(
+    preflight(json, "reactor.json", empty()).fresh[0].audioRef,
+    "reactor.json#abc",
+  );
 });

@@ -15,3 +15,4 @@ test-results/
 
 out/
 !data/demo.json
+!data/culture-packs.json

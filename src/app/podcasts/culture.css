@@ -1,0 +1,155 @@
+.english {
+  max-width: 740px;
+  margin: auto;
+}
+.segments {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr 1.27fr;
+  padding: 3px;
+  background: var(--soft);
+  border-radius: 15px;
+  margin-bottom: 16px;
+}
+.segments a {
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  min-height: 44px;
+  font-size: clamp(12px, 3.45vw, 15px);
+}
+.segments a[aria-current] {
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 5px #0001;
+  color: var(--ink);
+}
+.culture {
+  max-width: 640px;
+  margin: auto;
+}
+.culture .eyebrow {
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.culture .mine {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 0 14px;
+  color: var(--gold);
+  font-size: 14px;
+}
+.showtitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 3px 5px;
+}
+.showtitle h1 {
+  font-size: clamp(26px, 8vw, 36px);
+  letter-spacing: -0.04em;
+}
+.showtitle p {
+  font-size: 14px;
+  margin: 3px 0;
+}
+.orange {
+  width: 76px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      #fff0cf 6%,
+      transparent 7% 57%,
+      #ffe5bd 58% 63%,
+      #ba592c 64%
+    ),
+    repeating-conic-gradient(
+      from 12deg,
+      #fff2d7 0 3deg,
+      transparent 4deg 45deg
+    ),
+    linear-gradient(145deg, #ffbb54, #ca5427);
+  transform: rotate(17deg);
+  box-shadow: 0 4px 10px #9a6b3222;
+  margin-right: 6px;
+}
+.scene.panel,
+.essay.panel {
+  padding: 18px;
+}
+.scene header:first-child {
+  font-size: 12px;
+  color: var(--gold);
+  gap: 4px;
+}
+.scene header:first-child small {
+  font-size: 12px;
+}
+.scene header:nth-child(2) {
+  margin: 6px 0 2px;
+  flex-wrap: nowrap;
+}
+.scene h2 {
+  font-size: 24px;
+  flex: 1;
+}
+.scene header:nth-child(2) button {
+  width: 44px;
+  border-radius: 50%;
+  color: var(--gold);
+  background: var(--highlight);
+}
+.scene h4 {
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 13px;
+  margin: 14px 0 3px;
+}
+.transfer {
+  border-left: 2px solid var(--gold);
+  padding-left: 12px;
+  margin-bottom: 14px;
+}
+.transfer p,
+.shift p {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 4px 0;
+}
+.choices,
+.shift {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.choices button {
+  font-size: 14px;
+}
+.drop {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--gold);
+  color: var(--gold);
+  border-radius: 14px;
+  padding: 25px 0;
+  cursor: pointer;
+}
+.drop:focus-within {
+  outline: 2px solid var(--gold);
+}
+.shift mark {
+  color: var(--gold);
+  background: var(--highlight);
+}
+.culture summary {
+  min-height: 44px;
+  color: var(--sub);
+  font-size: 14px;
+  cursor: pointer;
+}

@@ -1,0 +1,164 @@
+{
+  "title": "The Rehearsal · S01E01",
+  "episode": "Orange Juice, No Pulp",
+  "sources": [
+    [
+      "首集对白 · Springfield",
+      "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e01&tv-show=the-rehearsal-2022"
+    ],
+    [
+      "字幕对照 · Forever Dreaming",
+      "https://transcripts.foreverdreaming.org/viewtopic.php?t=84394"
+    ],
+    [
+      "影评 · No Surprises · NYRB, 2022",
+      "https://www.nybooks.com/articles/2022/12/22/no-surprises-the-rehearsal-nathan-fielder/"
+    ]
+  ],
+  "cards": [
+    {
+      "id": "door",
+      "word": "Door city over here.",
+      "type": "冷面反讽",
+      "scene": "初次登门，Nathan 看着 Kor 家的几扇门。",
+      "literal": "这儿简直是门的天下。",
+      "meaning": "把随处可见的东西说成一座城，夸张到对方只需笑一下就能接住。Kor 却认真表示同意。等镜头揭开这句寒暄也排练过，笑点又倒了个个儿，费尽心思设计的恰恰是那点随意。",
+      "example": "Whoa, spreadsheet city over here.",
+      "tone": "熟人间打趣。对忙着赶工的人说，可能听成挖苦。",
+      "test": "A guest sees six strollers in the hall. “Stroller city over here.”",
+      "key": "借夸张邀人一起笑。若主人正为走廊拥挤道歉，也可能听成抱怨。"
+    },
+    {
+      "id": "gamble",
+      "word": "Every joke is a gamble.",
+      "type": "冷面反讽",
+      "scene": "开场旁白，Nathan 解释自己怎样化解初见的不自在。",
+      "literal": "每讲一个笑话都像押一次注。",
+      "meaning": "一般人说笑话没响会说 it fell flat，事后才谈成败。Nathan 在开口前就把风险算进去了。旁白像一份风险评估，画面里押上的却只是陌生人会不会笑。",
+      "example": "With this crowd, even a toast is a gamble.",
+      "tone": "半认真半调侃，暗示听众难以预测。",
+      "test": "“With our new landlord, asking for a repair is a gamble.”",
+      "key": "未必被拒，但开口可能惹来额外麻烦。这里未必有幽默感。"
+    },
+    {
+      "id": "kidding",
+      "word": "Just kidding.",
+      "type": "语用潜台词",
+      "scene": "入户时 Nathan 开了个要不要脱上衣的玩笑，随后又解释了一次。",
+      "literal": "开个玩笑。",
+      "meaning": "第一遍给对方一个信号，允许他不按字面回答。Kor 顺着玩笑接了话，Nathan 又补一句，反倒暴露自己没把握判断对方是否也在说笑。听第二遍是谁在安抚谁。",
+      "example": "I’ll take the corner office. Just kidding.",
+      "tone": "随性试探。涉及权力或分配时，撤回字面要求也未必消除压力。",
+      "test": "Your boss says, “Guess you’re working Sunday. Just kidding.”",
+      "key": "上级即使撤回要求，下属仍可能听出加班期待。"
+    },
+    {
+      "id": "blog",
+      "word": "Cheap Chick in the City",
+      "type": "文化典故",
+      "scene": "Kor 报出 Tricia 的博客名，Nathan 和他来回重复。",
+      "literal": "城里精打细算的姑娘。",
+      "meaning": "Cheap 形容人常带吝啬意味，chick 也可能显得轻佻。作者自己拿来做招牌，头韵让省钱变成俏皮人设。反复念全名，原本顺口的品牌突然像绕口令。",
+      "example": "She calls her newsletter Broke in Boston.",
+      "tone": "适合自嘲式命名。介绍别人可改说 budget-conscious。",
+      "test": "A founder calls herself a cheapskate. Can you introduce her to investors that way?",
+      "key": "自称可表示节俭，第三方照搬容易变成人身评价。"
+    },
+    {
+      "id": "pulp",
+      "word": "No pulp",
+      "type": "地道搭配",
+      "scene": "仿制酒吧里，Kor 练习点橙汁和玛格丽特。",
+      "literal": "橙汁不要果肉。",
+      "meaning": "北美超市常把果肉含量印在包装上。点单时把这个标签直接接在饮料后面，像说 no ice 一样利落。片名把这种小到不能再小的偏好放大，正好映照排演对细节的执着。",
+      "example": "Can I get a latte, half caf, please?",
+      "tone": "柜台点单的省略句。能否定制没把握时先问有没有。",
+      "test": "At a café you say, “Cold brew, room for cream.” What should the barista do?",
+      "key": "给杯口留空间。短语在修饰订单，并没有要求直接加奶。"
+    },
+    {
+      "id": "shutdown",
+      "word": "Shut it down",
+      "type": "语用潜台词",
+      "scene": "讨论中场休息时怎么坦白，Nathan 概括 Kor 想迅速结束话题的打算。",
+      "literal": "把讨论就此打住。",
+      "meaning": "Move on 听起来像双方自然翻篇。换成 shut it down，谁有权结束谈话突然变得清楚。Kor 想承认谎言，也想替朋友决定她可以追问多久。",
+      "example": "When the gossip turned personal, Maya shut it down.",
+      "tone": "口语，有主动制止的力度。可赞许维护边界，也可批评压制异议。",
+      "test": "“I asked about overtime and HR shut it down.”",
+      "key": "说话人暗示对方主动封住了讨论空间，带有不满。"
+    },
+    {
+      "id": "chest",
+      "word": "Off your chest",
+      "type": "地道搭配",
+      "scene": "Kor 担心影响答题成绩，Nathan 提醒他说出秘密会轻松些。",
+      "literal": "把压在心头的话说出来。",
+      "meaning": "Get something off your chest 把坦白的收益放在说话人身上。若朋友刚得知被骗，你先谈自己终于轻松了，听起来就像让对方替你消化负担。",
+      "example": "Do you want advice, or did you just need to get that off your chest?",
+      "tone": "私下倾听。重读 just 容易显得嫌对方唠叨。",
+      "test": "“Glad you got that off your chest. What am I supposed to do now?”",
+      "key": "后句把祝贺翻成讽刺，听者承担了坦白的后果。"
+    },
+    {
+      "id": "trivia",
+      "word": "Bar trivia",
+      "type": "文化典故",
+      "scene": "Nathan 试图淡化输掉一晚比赛的代价。",
+      "literal": "酒吧里组队参加的知识问答。",
+      "meaning": "固定队友、惯坐的桌子、分轮计分，让一次消遣成为维系友情的例行聚会。Nathan 用 just 缩小输赢的分量，Kor 听到的却可能是自己的社交生活被轻看了。",
+      "example": "It’s just pickup basketball. Why keep score?",
+      "tone": "口语安慰有风险。先问对方看重什么，再决定要不要淡化。",
+      "test": "“It’s just book club.” Your friend has hosted it for twelve years.",
+      "key": "弱化活动也可能贬低对方多年投入和群体归属。"
+    },
+    {
+      "id": "sacred",
+      "word": "Sacrosanct",
+      "type": "语域反差",
+      "scene": "Kor 反驳 Nathan，强调答题夜对整队的意义。",
+      "literal": "神圣不可侵犯的。",
+      "meaning": "把宗教和原则层面的重词安在酒吧游戏上，语域落差本身就好笑。听清他把全队都包括进来。他是在维护共同约定，观众觉得滑稽并不意味着本人在反讽。",
+      "example": "My lunch break is sacrosanct.",
+      "tone": "日常中故意郑重，带笑说也能划出真边界。",
+      "test": "“In this lab, informed consent is sacrosanct.”",
+      "key": "伦理原则与郑重措辞相称，宜按严肃底线理解。"
+    },
+    {
+      "id": "eat",
+      "word": "Eating at me",
+      "type": "语用潜台词",
+      "scene": "反复排演坦白时，Kor 刚提及多年心事，服务员就来问候。",
+      "literal": "一件事一直让我心里不安。",
+      "meaning": "先报出痛苦的持续时间，暂时扣住事实，通常会引出追问。服务员按服务流程来招呼，刚为私密谈话腾出的空间一下子又变成公共场合。",
+      "example": "Something about yesterday’s vote has been eating at me.",
+      "tone": "私下开启严肃谈话。也可指疑虑，不必然承认过失。",
+      "test": "“That gap in the audit trail has been eating at me.” Is this a confession?",
+      "key": "表达反复萦绕的疑虑，不能据此推断说话人造成了缺口。"
+    }
+  ],
+  "questions": [
+    "If Kor scripts the end of his confession, what room does that leave for Tricia to be honest?",
+    "Does planting trivia answers protect Kor’s dignity or take away the very achievement he values?"
+  ],
+  "registers": [
+    {
+      "label": "北美口语",
+      "example": "You can practice so much you kind of stop listening.",
+      "focus": "kind of",
+      "tone": "把判断说软，留出让朋友接话的空间。"
+    },
+    {
+      "label": "职场克制",
+      "example": "Overpreparation may limit our ability to listen in the moment.",
+      "focus": "may limit our ability",
+      "tone": "用可能性和第一人称复数提示共同风险。"
+    },
+    {
+      "label": "The New Yorker 式短评",
+      "example": "In perfecting his half of the conversation, he quietly dispenses with the other half.",
+      "focus": "quietly dispenses with",
+      "tone": "前后两个 half 构成反讽，轻描淡写地点出他把对方的声音省掉了。"
+    }
+  ]
+}

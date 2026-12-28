@@ -8,6 +8,18 @@ export type Content = {
   example: string;
   source: { id: string; title: string };
   audio?: string;
+  audioRef?: string;
+  batch?: string;
+  photo?: string;
+  mined?: boolean;
+  culture?: {
+    scene: string;
+    literal: string;
+    tone: string;
+    test: string;
+    key: string;
+    type: string;
+  };
   version: number;
   known?: boolean;
 };

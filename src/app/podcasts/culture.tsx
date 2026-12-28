@@ -1,0 +1,474 @@
+"use client";
+import { useEffect, useState, useRef } from "react";
+import { Volume2, Plus, Upload, Copy } from "lucide-react";
+import pack from "../../../data/culture-packs.json";
+import {
+  collect,
+  sceneContent,
+  preflight,
+  importBatch,
+  undoBatch,
+} from "@/lib/learning/culture";
+import type { Content, Library } from "@/lib/learning/model";
+import { read, write } from "@/lib/storage/learning";
+import { put } from "@/lib/storage/files";
+import { Modal, report, toast, useList } from "../ui";
+import { usePlayer } from "../player";
+import Photo from "../photo";
+
+const scenes = pack.cards.map((c) => sceneContent(pack.title, c));
+const noteKey = "study-hub:note:" + pack.title;
+const draftKey = "study-hub:mines";
+function save(c: Content, known = false) {
+  const db = read();
+  write(collect(db, c, known), db);
+}
+function Actions({ c, items }: { c: Content; items: Content[] }) {
+  const current = items.find((x) => x.id === c.id);
+  function choose(known: boolean) {
+    try {
+      save(c, known);
+    } catch (e) {
+      report(e);
+    }
+  }
+  return (
+    <header className="choices">
+      <button
+        className="primary"
+        disabled={!!current && !current.known}
+        onClick={() => choose(false)}
+      >
+        {current && !current.known ? "✓ 已加入复习" : "加入复习曲线"}
+      </button>
+      <button disabled={current?.known} onClick={() => choose(true)}>
+        {current?.known ? "✓ 已秒懂" : "我已秒懂"}
+      </button>
+    </header>
+  );
+}
+
+function Reflection({ items }: { items: Content[] }) {
+  const [note, set] = useState("");
+  useEffect(() => set(localStorage.getItem(noteKey) || ""), []);
+  return (
+    <section className="panel essay space-y-4">
+      <div className="eyebrow">AFTER THE SHOW</div>
+      <h2>1 分钟观后锐评</h2>
+      {pack.questions.map((q, i) => (
+        <p key={q}>
+          {i + 1}. {q}
+        </p>
+      ))}
+      <textarea
+        value={note}
+        onChange={(e) => set(e.target.value)}
+        placeholder="任选一题，用键盘听写或输入 1–3 句英文"
+      />
+      <button
+        className="chip"
+        onClick={() => {
+          try {
+            localStorage.setItem(noteKey, note);
+            toast("已保存本集笔记");
+          } catch (e) {
+            report(e);
+          }
+        }}
+      >
+        保存本集笔记
+      </button>
+      <h3>Register Shift · 同一个观点</h3>
+      <p>准备得太充分，反而听不进对方的话。</p>
+      {pack.registers.map((r, i) => {
+        const [before, after] = r.example.split(r.focus);
+        const c = sceneContent(pack.title, {
+          ...r,
+          id: "register" + i,
+          word: r.focus,
+          meaning: r.label + " · " + r.tone,
+          type: "语域对照",
+          literal: "过度准备可能妨碍倾听。",
+          scene: "观后锐评 · 原创示例",
+          test: [
+            "I kind of missed the point.",
+            "A tight deadline may limit our ability to consult residents.",
+            "The new help desk quietly dispenses with the help.",
+          ][i],
+          key: r.tone,
+        });
+        return (
+          <div className="shift" key={r.label}>
+            <small>{r.label}</small>
+            <p>
+              {before}
+              <mark>{r.focus}</mark>
+              {after}
+            </p>
+            <small>{r.tone}</small>
+            <Actions c={c} items={items} />
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+function Batch({ items }: { items: Content[] }) {
+  const [preview, set] = useState<{
+    db: Library;
+    plan: ReturnType<typeof preflight>;
+  }>();
+  const seq = useRef(0);
+  const batch = items.findLast((x) => x.batch)?.batch;
+  async function load(file?: File) {
+    if (!file) return;
+    const id = ++seq.current;
+    set(undefined);
+    try {
+      if (!/\.(csv|json)$/i.test(file.name)) throw Error();
+      const raw = new TextDecoder("utf-8", { fatal: true }).decode(
+        await file.arrayBuffer(),
+      );
+      if (seq.current !== id) return;
+      const db = read();
+      set({ db, plan: preflight(raw, file.name, db) });
+    } catch {
+      toast("无法解析，请检查 UTF-8 编码、表头或 JSON 格式");
+    }
+  }
+  const p = preview?.plan;
+  return (
+    <section className="panel space-y-3">
+      <h2>Language Reactor</h2>
+      <label
+        className="drop"
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          load(e.dataTransfer.files[0]);
+        }}
+      >
+        <Upload />
+        选择或拖入 CSV / JSON
+        <input
+          type="file"
+          accept=".csv,.json"
+          className="sr-only"
+          onChange={(e) => {
+            load(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+      </label>
+      <small>
+        UTF-8 ·
+        至少提供表达和释义。按语言、词形和义项去重，忽略大小写与多余空格，保留重音。音频仅记录出处，复习使用系统朗读。
+      </small>
+      {preview && p && (
+        <div className="space-y-3">
+          <h3>导入预检</h3>
+          <p>
+            将新增 {p.fresh.length} 条 · 重复跳过 {p.duplicates.length} 条 ·
+            格式异常 {p.bad.length} 条
+          </p>
+          <small>
+            新增中缺音频 {p.missing} 条 · 多义词 {p.multiple.length} 个{" "}
+            {p.multiple.join("、")}
+          </small>
+          {!!p.bad.length && <p>坏行（数据序号） {p.bad.join("、")}</p>}
+          {!!p.duplicates.length && (
+            <p>重复（数据序号） {p.duplicates.join("、")}</p>
+          )}
+          {p.fresh.slice(0, 3).map((x, i) => (
+            <p key={i}>
+              {x.word} · {x.meaning}
+            </p>
+          ))}
+          <header>
+            <button onClick={() => set(undefined)}>取消</button>
+            <button
+              className="primary"
+              disabled={!p.fresh.length}
+              onClick={() => {
+                try {
+                  write(importBatch(preview.db, p), preview.db);
+                  set(undefined);
+                  toast("已导入 " + p.fresh.length + " 条");
+                } catch (e) {
+                  report(e);
+                }
+              }}
+            >
+              确认导入
+            </button>
+          </header>
+        </div>
+      )}
+      {batch && !preview && (
+        <button
+          className="action"
+          onClick={() => {
+            try {
+              const db = read();
+              if (db.contents.findLast((x) => x.batch)?.batch !== batch)
+                throw Error("批次已变更，请刷新");
+              if (
+                confirm(
+                  "撤销本批新增的 " +
+                    db.contents.filter((x) => x.batch === batch).length +
+                    " 条及其复习记录？",
+                )
+              ) {
+                write(undoBatch(db), db);
+                toast("已撤销");
+              }
+            } catch (e) {
+              report(e);
+            }
+          }}
+        >
+          撤销最近一次导入
+        </button>
+      )}
+    </section>
+  );
+}
+
+async function compress(file: File) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1440 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob(
+      (b) => (b ? resolve(b) : reject(Error("压缩失败"))),
+      "image/jpeg",
+      0.78,
+    ),
+  );
+}
+function drafts(): Content[] {
+  return JSON.parse(localStorage.getItem(draftKey) || "[]");
+}
+async function copy(cards: Content[]) {
+  const text =
+    "请逐条核对出处，区分原话和推断。按 C1→C2 拆解字面义、北美文化背景、潜台词和语域，回答我的困惑。各给一个跨场景例句和另一道未见情境自测题，答案单列。\n" +
+    cards
+      .map((c) =>
+        JSON.stringify({ 作品: c.source.title, 表达: c.word, 困惑: c.example }),
+      )
+      .join("\n");
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("提示词已复制");
+  } catch {
+    prompt("复制以下提示词", text);
+  }
+}
+function MineCard({ c, items }: { c: Content; items: Content[] }) {
+  return (
+    <div className="panel space-y-2">
+      <small>{c.source.title}</small>
+      <h3>{c.word}</h3>
+      <p>{c.example}</p>
+      {c.photo && <Photo id={c.photo} />}
+      <Actions c={c} items={items} />
+      <button className="action" onClick={() => copy([c])}>
+        <Copy />
+        复制给 Antigravity / Codex 拆解
+      </button>
+    </div>
+  );
+}
+function Mine({
+  items,
+  onSave,
+}: {
+  items: Content[];
+  onSave: (c: Content) => void;
+}) {
+  const [busy, set] = useState(false);
+  return (
+    <form
+      className="space-y-3"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget);
+        const get = (key: string) => String(f.get(key) || "").trim();
+        if (!get("word")) return;
+        set(true);
+        try {
+          const id = crypto.randomUUID(),
+            file = f.get("photo") as File;
+          const photo = file?.size ? "mine:" + id : undefined;
+          if (photo) await put(photo, await compress(file));
+          const c: Content = {
+            id,
+            photo,
+            mined: true,
+            word: get("word"),
+            source: { id, title: get("title") || "随手采矿" },
+            example: get("question"),
+            meaning: get("answer") || "待拆解 · 对照原场景口述，无法判断请跳过",
+            sense: get("answer") || get("question") || get("word"),
+            lang: "en",
+            phonetic: "",
+            version: 1,
+          };
+          localStorage.setItem(draftKey, JSON.stringify([c, ...drafts()]));
+          onSave(c);
+        } catch (e) {
+          report(e);
+        } finally {
+          set(false);
+        }
+      }}
+    >
+      <textarea
+        required
+        autoFocus
+        name="word"
+        placeholder="粘贴台词，或用键盘麦克风听写"
+      />
+      <input name="title" list="shows" placeholder="作品名（可选）" />
+      <datalist id="shows">
+        {[
+          ...new Set([
+            "The Rehearsal",
+            "Succession",
+            "Lex Fridman",
+            ...items.map((c) => c.source.title),
+          ]),
+        ].map((t) => (
+          <option key={t}>{t}</option>
+        ))}
+      </datalist>
+      <input name="question" placeholder="哪里没听懂？" />
+      <input name="answer" placeholder="我的理解（可选，复习时揭示）" />
+      <label className="block">
+        <small>附一张截图 · 压缩后仅存本机</small>
+        <input name="photo" type="file" accept="image/*" />
+      </label>
+      <button className="primary w-full" disabled={busy}>
+        {busy ? "保存中…" : "保存并选择下一步"}
+      </button>
+    </form>
+  );
+}
+export default function Culture({ mining }: { mining: boolean }) {
+  const items = useList<Content>("vocab"),
+    player = usePlayer();
+  const [open, show] = useState(false),
+    [saved, set] = useState<Content>(),
+    [list, update] = useState<Content[]>([]);
+  useEffect(() => update(drafts()), [mining]);
+  return (
+    <div className="culture space-y-4">
+      <header>
+        <span className="eyebrow">03 / 英语与文化精听</span>
+        <button
+          className="mine"
+          onClick={() => {
+            set(undefined);
+            show(true);
+          }}
+        >
+          <Plus />
+          随手采矿
+        </button>
+      </header>
+      {open && (
+        <Modal
+          title={saved ? "已存入随手采矿" : "＋ 随手采矿"}
+          close={() => show(false)}
+        >
+          {saved ? (
+            <MineCard c={saved} items={items} />
+          ) : (
+            <Mine
+              items={list}
+              onSave={(c) => {
+                set(c);
+                update(drafts());
+              }}
+            />
+          )}
+        </Modal>
+      )}
+      {mining ? (
+        <>
+          <Batch items={items} />
+          <header>
+            <h2>随手采矿 · {list.length}</h2>
+            {!!list.length && (
+              <button onClick={() => copy(list)}>复制全部拆解提示词</button>
+            )}
+          </header>
+          {list.map((c) => (
+            <MineCard key={c.id} c={c} items={items} />
+          ))}
+        </>
+      ) : (
+        <>
+          <div className="showtitle">
+            <div>
+              <h1>The Rehearsal</h1>
+              <p>S01E01 · {pack.episode}</p>
+              <small>文化潜台词伴看包　/　{scenes.length} 张</small>
+            </div>
+            <div className="orange" aria-hidden="true" />
+          </div>
+          {scenes.map((c, i) => (
+            <article className="panel scene" key={c.id}>
+              <header>
+                <small>
+                  {String(i + 1).padStart(2, "0")}　{pack.title}
+                </small>
+                <b>{c.culture!.type}</b>
+              </header>
+              <header>
+                <h2>{c.word}</h2>
+                <button
+                  aria-label={"朗读 " + c.word}
+                  onClick={() => player.speak(c.word)}
+                >
+                  <Volume2 />
+                </button>
+              </header>
+              <small>{c.culture!.scene}</small>
+              <h4>字面意思</h4>
+              <p>{c.culture!.literal}</p>
+              <h4>文化梗与潜台词</h4>
+              <p>{c.meaning}</p>
+              <div className="transfer">
+                <h4>换场景怎么用</h4>
+                <p>{c.example}</p>
+                <small>{c.culture!.tone}</small>
+              </div>
+              <Actions c={c} items={items} />
+            </article>
+          ))}
+          <details>
+            <summary>对白与影评出处 · 解析及迁移例句为原创</summary>
+            {pack.sources.map(([label, url]) => (
+              <a
+                className="block py-3"
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {label} ↗
+              </a>
+            ))}
+          </details>
+          <Reflection items={items} />
+        </>
+      )}
+    </div>
+  );
+}

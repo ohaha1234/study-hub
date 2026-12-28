@@ -30,7 +30,7 @@ export default function Studio() {
     if (
       !name ||
       topics.some((t) => t.name === name) ||
-      ["随身书库", "英语与播客精听", "全部"].includes(name)
+      ["随身书库", "英语与文化精听", "全部"].includes(name)
     )
       throw Error("请填写未使用的领域名");
     await api("topics", "POST", {
@@ -66,10 +66,10 @@ export default function Studio() {
       .sort((a, b) => core.indexOf(a.id) - core.indexOf(b.id))
       .map(domain),
     {
-      name: "英语与播客精听",
+      name: "英语与文化精听",
       label: "ENGLISH IN CONTEXT",
-      description: "逐句听播客，在原句中理解和记住新词。",
-      href: "/podcasts/",
+      description: "逐句听播客，也听懂剧集里的言外之意。",
+      href: "/podcasts/?tab=culture",
       stats:
         tracks.length +
         " 集播客 · " +
