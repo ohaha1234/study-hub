@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "hra",
+      "tab": "kyh",
+      "category": "风险调节",
+      "title": "健康评估独有诊断贡献多少支付",
+      "date": "2024",
+      "source": "HHS OIG",
+      "url": "https://oig.hhs.gov/reports/all/2024/medicare-advantage-questionable-use-of-health-risk-assessments-continues-to-drive-up-payments-to-plans-by-billions/",
+      "urlVerified": true,
+      "coreFact": "仅见于 2022 年健康风险评估及关联病历复核的诊断，对应约 75 亿美元 2023 年 MA 风险调节支付。",
+      "mechanism": "诊断可改变风险分数，同期其他服务记录却未必有相同诊断。",
+      "implication": "把缺乏后续服务证据的病例列入抽查，金额不能直接认定为欺诈损失。",
+      "tags": [
+        "风险调节",
+        "HHS OIG"
+      ]
+    },
+    {
+      "id": "pool",
+      "tab": "kyh",
+      "category": "市场清算",
+      "title": "风险转移与高额赔付分开看",
+      "date": "2024 福利年度",
+      "source": "CMS",
+      "url": "https://www.cms.gov/files/document/by24-transfers-report.pdf",
+      "urlVerified": true,
+      "coreFact": "HHS 风险调节项目有 592 家发行人参与，其中 589 家发生州内风险转移（不含高成本池）。",
+      "mechanism": "州内转移平衡风险结构，高成本池另行分担尾部损失。",
+      "implication": "核算赔付率时列出两类净转移，避免重复抵扣高额赔案。",
+      "tags": [
+        "市场清算",
+        "CMS"
+      ]
+    },
+    {
+      "id": "hcc",
+      "tab": "kyh",
+      "category": "模型切换",
+      "title": "同一批诊断进入两套模型",
+      "date": "2024",
+      "source": "CMS",
+      "url": "https://www.cms.gov/files/document/cy24-part-c-ipm-medical-record-submission-instructions.pdf",
+      "urlVerified": true,
+      "coreFact": "2024 年常规模型过渡采用 V24 分数的 67% 与 V28 的 33%。",
+      "mechanism": "即使病人和诊断完全不变，模型分类和系数变化也会移动支付。",
+      "implication": "冻结同一成员队列双跑，在预算桥接表中单列版本效应。",
+      "tags": [
+        "模型切换",
+        "CMS"
+      ]
+    },
+    {
+      "id": "partd",
+      "tab": "kyh",
+      "category": "药品保障",
+      "title": "处方药自付封顶改变赔付时点",
+      "date": "2024-04-01",
+      "source": "CMS",
+      "url": "https://www.cms.gov/newsroom/fact-sheets/final-cy-2025-part-d-redesign-program-instructions-fact-sheet",
+      "urlVerified": true,
+      "coreFact": "2025 年 Medicare Part D 承保药品年度自付上限降至 2,000 美元。",
+      "mechanism": "触顶后会员边际自付下降，计划、药企和公共再保之间的分担随阶段变化。",
+      "implication": "按月重放逐笔处方，比较触顶月份与次月续方率。",
+      "tags": [
+        "药品保障",
+        "CMS"
+      ]
+    },
+    {
+      "id": "waymo",
+      "tab": "auto",
+      "category": "技术路线",
+      "title": "第六代感知系统的维修暴露",
+      "date": "2024-08-19",
+      "source": "Waymo",
+      "url": "https://waymo.com/blog/2024/08/meet-the-6th-generation-waymo-driver/",
+      "urlVerified": true,
+      "coreFact": "厂商披露第六代系统采用 13 个摄像头、4 个激光雷达和 6 个毫米波雷达。",
+      "mechanism": "同一碰撞部位可能涉及多个传感器及标定工时，器件总数无法推出案均。",
+      "implication": "按代际、碰撞部位和损伤程度匹配样本，分别比较换件率和标定费用。",
+      "tags": [
+        "技术路线",
+        "Waymo"
+      ]
+    },
+    {
+      "id": "ubi",
+      "tab": "auto",
+      "category": "责任与 UBI 定价",
+      "title": "里程和行为要分两步计量",
+      "date": "2026-09-01",
+      "source": "NAIC",
+      "url": "https://content.naic.org/insurance-topics/telematics",
+      "urlVerified": true,
+      "coreFact": "NAIC 列举的车联网观测维度涵盖行驶距离、时间和驾驶方式。",
+      "mechanism": "急刹次数随里程增长，直接分组会混入暴露差异。",
+      "implication": "按有效里程计算急刹率，控制道路和时段，再检查不同设备缺报率。",
+      "tags": [
+        "责任与 UBI 定价",
+        "NAIC"
+      ]
+    },
+    {
+      "id": "sgo",
+      "tab": "auto",
+      "category": "责任与 UBI 定价",
+      "title": "事故前启用过系统，能否归责",
+      "date": "2025-06-16",
+      "source": "NHTSA",
+      "url": "https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting",
+      "urlVerified": true,
+      "coreFact": "修订令要求报告满足损害等门槛且事故前 30 秒内使用过 ADS 的事故。",
+      "mechanism": "报告窗口包含已退出自动驾驶的事件，遥测能力也影响上报完整度。",
+      "implication": "调取退出、接管与碰撞时序，单列责任判断。缺少运行里程时不排厂商事故率。",
+      "tags": [
+        "责任与 UBI 定价",
+        "NHTSA"
+      ]
+    },
+    {
+      "id": "av",
+      "tab": "auto",
+      "category": "政策进展",
+      "title": "英国立法划分自动驾驶问责主体",
+      "date": "2024-05-20",
+      "source": "英国交通部",
+      "url": "https://www.gov.uk/government/news/self-driving-vehicles-set-to-be-on-roads-by-2026-as-automated-vehicles-act-becomes-law",
+      "urlVerified": true,
+      "coreFact": "英国《自动驾驶车辆法》获御准，框架要求明确自动驾驶状态下的责任实体。",
+      "mechanism": "获授权的自动驾驶功能有其适用条件，普通驾驶辅助不能直接套用。",
+      "implication": "承保采集功能授权与运行范围，理赔分开核验驾驶行为责任、赔偿与追偿路径。",
+      "tags": [
+        "政策进展",
+        "英国交通部"
+      ]
+    }
+  ]
+}

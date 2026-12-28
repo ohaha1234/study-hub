@@ -4,6 +4,8 @@ import { createHash } from "node:crypto";
 // Require both the HTML and the RSC payload before building an offline cache.
 const routes = [
   "",
+  "radar",
+  "invest",
   "books",
   "read",
   "podcasts",

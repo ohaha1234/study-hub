@@ -16,3 +16,7 @@ test-results/
 out/
 !data/demo.json
 !data/culture-packs.json
+!data/digests.json
+!data/industry-radar.json
+!data/kyh-stories.json
+!data/market-gold.json

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "asOfDate": "2026-12-24",
+  "updatedAt": "2026-12-28T10:17:42.295Z",
+  "dataNote": "公开参考快照 · Phase 2 定时更新（规划中）。取圣诞节前完整交易日，非实时。各市场收盘时点不同，涨跌均为较前一交易日的百分比。",
+  "gold": {
+    "xauUsd": {
+      "value": 3639.72,
+      "change": 0.45,
+      "unit": "USD/oz",
+      "source": "Investing.com",
+      "url": "https://www.investing.com/currencies/xau-usd-historical-data",
+      "series": [
+        {
+          "date": "2026-12-22",
+          "value": 3597.78,
+          "fx": 6.7072,
+          "cny": 775.83
+        },
+        {
+          "date": "2026-12-23",
+          "value": 3623.48,
+          "fx": 6.7044,
+          "cny": 781.05
+        },
+        {
+          "date": "2026-12-24",
+          "value": 3639.72,
+          "fx": 6.6791,
+          "cny": 781.59
+        }
+      ]
+    },
+    "cnyPerGram": {
+      "value": 781.59,
+      "unit": "CNY/g",
+      "source": "国际金价折算 · 同日 USD/CNY ÷ 31.1035",
+      "url": "https://www.investing.com/currencies/usd-cny-historical-data",
+      "sge": {
+        "value": 785.59,
+        "change": 0.9,
+        "source": "上金所 Au99.99",
+        "url": "https://www.sge.com.cn/sjzx/quotation_daily_new?end_date=2026-12-24&start_date=2026-12-14"
+      }
+    }
+  },
+  "macro": [
+    {
+      "symbol": "SP500",
+      "name": "S&P 500",
+      "value": 7196.6,
+      "change": 3.19,
+      "asOfDate": "2026-12-17",
+      "source": "FRED",
+      "url": "https://fred.stlouisfed.org/series/SP500",
+      "roleNote": "观察美股整体风险偏好，股金同跌时检查现金需求。"
+    },
+    {
+      "symbol": "NASDAQ100",
+      "name": "Nasdaq 100",
+      "value": 27406.29,
+      "change": 4.39,
+      "asOfDate": "2026-12-17",
+      "source": "FRED",
+      "url": "https://fred.stlouisfed.org/series/NASDAQ100",
+      "roleNote": "与标普对照，分辨成长股估值冲击和广泛抛售。"
+    },
+    {
+      "symbol": "USD/CNY",
+      "name": "USD/CNY",
+      "value": 6.6791,
+      "change": -0.38,
+      "asOfDate": "2026-12-24",
+      "source": "Investing.com",
+      "url": "https://www.investing.com/currencies/usd-cny-historical-data",
+      "roleNote": "人民币升值会抵消部分美元金价涨幅。"
+    },
+    {
+      "symbol": "CAD/CNY",
+      "name": "CAD/CNY",
+      "value": 4.6566,
+      "change": -0.21,
+      "asOfDate": "2026-12-24",
+      "source": "Investing.com",
+      "url": "https://ca.investing.com/currencies/cad-cny-historical-data",
+      "roleNote": "衡量加元资产换回人民币后的购买力。"
+    }
+  ],
+  "framework": {
+    "regime": "美元金价反弹，汇率压低人民币涨幅",
+    "positionAssessment": "12 月 22 至 24 日，国际金价由 3,597.78 升至 3,639.72 美元，折算克价由 775.83 升至 781.59 元。三个收盘点只能说明短线方向，无法判断长期分位。",
+    "drivers": [
+      "实际利率上行会提高持有无息黄金的机会成本，须拆开名义利率和通胀预期。",
+      "美元汇率决定折算损益，境内外价差还受交易时点、供需影响。",
+      "地缘风险可能推升避险需求，保证金紧张时黄金也可能被卖出换现。"
+    ],
+    "scenarios": [
+      {
+        "name": "利率回落",
+        "probabilityLabel": "未估概率",
+        "trigger": "实际收益率连续回落且汇率影响有限",
+        "watchAction": "低于目标下限时按原计划分批复核",
+        "riskBoundary": "不提前用完后续预算"
+      },
+      {
+        "name": "汇率抵消",
+        "probabilityLabel": "未估概率",
+        "trigger": "美元金上涨、人民币克价持平",
+        "watchAction": "按本币目标检查定投节奏",
+        "riskBoundary": "不把两种报价当作两份分散资产"
+      },
+      {
+        "name": "避险溢价",
+        "probabilityLabel": "未估概率",
+        "trigger": "突发事件推升金价并超过配置上限",
+        "watchAction": "评估分批止盈、回到目标区间",
+        "riskBoundary": "扣除点差与费用后再比较"
+      }
+    ],
+    "disciplineChecklist": [
+      "核对报价日期、币种、克重与实际回购价。",
+      "写下目标区间和下次复核日，先留足流动资金。",
+      "记录本次偏离原因，避免借款或追涨。"
+    ],
+    "disclaimer": "仅供情景研究，不构成投资建议或收益承诺。快照无法用于实时成交。"
+  }
+}

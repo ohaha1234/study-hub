@@ -103,7 +103,7 @@ try {
       await page.screenshot({ path: ".tmp/v4_podcast_stream.png" });
     if (!route) {
       await page.locator(".domain").nth(3).waitFor();
-      assert.equal(await page.locator("nav a").count(), 4);
+      assert.equal(await page.locator("nav a").count(), 5);
       await page.screenshot({ path: ".tmp/v4_home_light.png" });
       await click("切换暗黑模式");
       await page.reload();

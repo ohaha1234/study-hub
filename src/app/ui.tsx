@@ -5,6 +5,8 @@ import { useState, useEffect, useRef, ReactNode } from "react";
 import {
   Moon,
   Sun,
+  Radar,
+  ChartLine,
   LayoutGrid,
   LibraryBig,
   Layers,
@@ -128,10 +130,11 @@ export function Form({
   );
 }
 const links = [
-  ["/", "领域", LayoutGrid],
+  ["/", "首页", LayoutGrid],
+  ["/radar", "雷达", Radar],
+  ["/invest", "投资", ChartLine],
   ["/vocab", "复习", Layers],
   ["/books", "书库", LibraryBig],
-  ["/feedback", "反馈", MessageCirclePlus],
 ] as const;
 function theme(dark: boolean) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -190,7 +193,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className="mast">
         <Link href="/">知屿 · Ying Studio</Link>
         <div className="flex">
-          {path !== "/" && !path.startsWith("/read") && (
+          {!path.startsWith("/read") && (
             <button aria-label="提意见" onClick={() => open(true)}>
               <MessageCirclePlus />
             </button>
@@ -207,7 +210,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {links.map(([url, name, Icon]) => {
           const active =
             url === "/"
-              ? !/^\/(books|read|feedback|vocab)/.test(path)
+              ? !/^\/(books|read|feedback|vocab|radar|invest)/.test(path)
               : path.startsWith(url) ||
                 (url === "/books" && path.startsWith("/read"));
           return (
