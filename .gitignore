@@ -5,7 +5,13 @@
 node_modules
 .env*
 data/*.json
-uploads/
+uploads/*
+uploads/books/*
+data/*.json.*
+*.tsbuildinfo
 feedback/*.md
 public/pdf*
 test-results/
+
+out/
+!data/demo.json

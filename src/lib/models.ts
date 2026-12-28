@@ -5,6 +5,7 @@ export type Topic = {
   color: string;
 };
 export type Book = {
+  filename?: string;
   id: string;
   title: string;
   author: string;
@@ -26,20 +27,7 @@ export type Note = {
   body: string;
   time: string;
 };
-export type Word = {
-  id: string;
-  word: string;
-  phonetic: string;
-  meaning: string;
-  sentence: string;
-  book: string;
-  source: string;
-  known: boolean;
-  nextReviewAt: string | null;
-  intervalDays: number;
-  easeFactor: number;
-  repetitions: number;
-};
+export type Word = import("./learning/model").Content;
 export type Feedback = {
   id: string;
   category: string;
@@ -51,6 +39,9 @@ export type Feedback = {
   status: string;
 };
 export type Tables = {
+  podcasts: Track;
+  articles: Article;
+  briefings: Track;
   topics: Topic;
   books: Book;
   notes: Note;
@@ -59,3 +50,25 @@ export type Tables = {
 };
 export const statuses = ["想读", "在读", "已读完"],
   categories = ["界面/手感", "新功能", "Bug", "内容"];
+export type Line = { lang?: string; text: string; zh?: string; start?: number };
+export type Track = {
+  id: string;
+  title: string;
+  topic: string;
+  lang: string;
+  chapters: string[];
+  lines: Line[];
+  audio?: string;
+  link?: string;
+  time?: string;
+};
+export type Article = {
+  id: string;
+  topic: string;
+  title: string;
+  summary: string;
+  en?: string;
+  source: string;
+  url: string;
+  minutes: number;
+};

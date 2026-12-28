@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useList } from "../ui";
+import { useList, toast } from "../ui";
 import type { Feedback } from "@/lib/models";
 export default function Queue() {
   const [status, set] = useState(""),
@@ -19,7 +19,7 @@ export default function Queue() {
         </select>
       </header>
       {!rows.length && (
-        <div className="empty">暂无反馈，点击右下角「提意见」记录想法</div>
+        <div className="empty">暂无反馈，点击右上角「提意见」记录想法</div>
       )}
       {rows.map((f) => (
         <section className="panel" key={f.id}>
@@ -37,8 +37,50 @@ export default function Queue() {
             <br />
             反馈 ID　{f.id}
           </details>
+          <header>
+            <button
+              className="action"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(message(f));
+                  toast("已复制，可发给 Antigravity / Codex");
+                } catch {
+                  window.prompt("剪贴板不可用，请手动复制", message(f));
+                }
+              }}
+            >
+              复制给 Antigravity / Codex
+            </button>
+            <a
+              className="chip"
+              target="_blank"
+              rel="noreferrer"
+              href={
+                "https://github.com/ohaha1234/study-hub/issues/new?" +
+                new URLSearchParams({
+                  title: f.category + " · " + f.body.slice(0, 45),
+                  body: message(f),
+                })
+              }
+            >
+              发到 GitHub Issue ↗
+            </a>
+          </header>
+          <small>公开前请检查页面信息及隐私。</small>
         </section>
       ))}
     </div>
   );
+}
+
+function message(f: Feedback) {
+  return [
+    f.category,
+    f.body,
+    f.path,
+    f.entity,
+    f.device,
+    f.status,
+    f.time,
+  ].join("\n");
 }

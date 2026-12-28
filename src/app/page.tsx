@@ -1,140 +1,143 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
-import {
-  Plus,
-  ArrowRight,
-  BookOpen,
-  NotebookPen,
-  CarFront,
-  HeartPulse,
-  Compass,
-  Bookmark,
-  ChevronRight,
-  Check,
-} from "lucide-react";
-import { useList, api, Modal, Form, Notes, Cover, Progress } from "./ui";
-import type { Topic, Book, Note } from "@/lib/models";
-const colors = [
-  "#506699",
-  "#417965",
-  "#bd7853",
-  "#9872aa",
-  "#ba6378",
-  "#458eaa",
+import { useState } from "react";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { api, Form, Modal, report, useList } from "./ui";
+import { ReviewSummary } from "./vocab/view";
+import type { Topic, Book, Track, Article } from "@/lib/models";
+
+const directions = [
+  {
+    name: "行为经济学",
+    description: "从日常选择认识偏差、激励与决策。",
+    label: "BEHAVIORAL ECONOMICS",
+  },
+  {
+    name: "城市与建筑",
+    description: "从街道与建筑读懂一座城市的历史。",
+    label: "CITIES & ARCHITECTURE",
+  },
 ];
-export default function Home() {
+const core = ["autonomous-driving", "health-insurance"];
+export default function Studio() {
   const topics = useList<Topic>("topics"),
     books = useList<Book>("books"),
-    notes = useList<Note>("notes");
-  const [show, open] = useState(false),
-    [color, pick] = useState(colors[0]);
-  const b = books
-    .filter((x) => x.status === "在读")
-    .sort((a, b) => (b.updated || 0) - (a.updated || 0))[0];
+    tracks = useList<Track>("podcasts"),
+    articles = useList<Article>("articles");
+  const [show, open] = useState(false);
+  async function create(name: string, description: string) {
+    name = name.trim();
+    if (
+      !name ||
+      topics.some((t) => t.name === name) ||
+      ["随身书库", "英语与播客精听", "全部"].includes(name)
+    )
+      throw Error("请填写未使用的领域名");
+    await api("topics", "POST", {
+      name,
+      description: description.trim() || "收集相关书籍、近况与学习笔记。",
+    });
+    open(false);
+  }
+  function domain(t: Topic) {
+    const i = core.indexOf(t.id);
+    return {
+      name: t.name,
+      label:
+        ["AUTONOMOUS DRIVING", "HEALTH INSURANCE"][i] ||
+        directions.find((d) => d.name === t.name)?.label ||
+        "LEARNING AREA",
+      description:
+        [
+          "追踪自动驾驶技术、道路安全与风险研究。",
+          "关注医疗保障、健康服务与保险创新。",
+        ][i] || t.description,
+      href: "/topic/?id=" + encodeURIComponent(t.id),
+      stats:
+        books.filter((b) => b.topic === t.id).length +
+        " 本书 · " +
+        articles.filter((a) => a.topic === t.name).length +
+        " 条近况",
+    };
+  }
+  const cards = [
+    ...topics
+      .filter((t) => core.includes(t.id))
+      .sort((a, b) => core.indexOf(a.id) - core.indexOf(b.id))
+      .map(domain),
+    {
+      name: "英语与播客精听",
+      label: "ENGLISH IN CONTEXT",
+      description: "逐句听播客，在原句中理解和记住新词。",
+      href: "/podcasts/",
+      stats:
+        tracks.length +
+        " 集播客 · " +
+        tracks.reduce((n, t) => n + t.lines.length, 0) +
+        " 句精听",
+    },
+    {
+      name: "随身书库",
+      label: "PERSONAL LIBRARY",
+      description: "把想读的书带在身边，接着上次的位置读。",
+      href: "/books/",
+      stats:
+        books.length +
+        " 本藏书 · " +
+        books.filter((b) => b.status === "在读").length +
+        " 本在读",
+    },
+    ...topics
+      .filter((t) => !core.includes(t.id))
+      .reverse()
+      .map(domain),
+  ];
   return (
-    <div className="stack">
-      <header>
-        <h1>关注领域</h1>
-        <button className="primary" onClick={() => open(true)}>
-          <Plus />
-          新增领域
-        </button>
-      </header>
-      {b && (
-        <div className="hero">
-          <Cover b={b} />
-          <div className="relative min-w-0">
-            <small>
-              <Bookmark fill="currentColor" size={16} />
-              正在阅读
-            </small>
-            <h2>{b.title}</h2>
-            <div className="by">
-              {b.author} <span>·</span>{" "}
-              {topics.find((t) => t.id === b.topic)?.name || "其他"}
-            </div>
-            <Progress b={b} />
-            <Link className="primary" href={"/books/" + b.id}>
-              继续阅读
-              <ArrowRight />
+    <div className="studio">
+      <ReviewSummary />
+      <h1>学习领域</h1>
+      <div className="domains">
+        {topics.length > 0 &&
+          cards.map((c, i) => (
+            <Link key={c.href} className="domain" href={c.href}>
+              <span className="eyebrow">
+                {String(i + 1).padStart(2, "0")} / {c.label}
+              </span>
+              <h2>{c.name}</h2>
+              <p>{c.description}</p>
+              <footer>
+                {c.stats}
+                <ArrowUpRight />
+              </footer>
             </Link>
-          </div>
-        </div>
-      )}
-      <section>
-        <header>
-          <h2>
-            我的领域 <em>{topics.length}</em>
-          </h2>
-        </header>
-        <div className="grid gap-5 md:grid-cols-2">
-          {topics.map((t) => {
-            const road = t.id === "autonomous-driving",
-              health = t.id === "health-insurance",
-              Icon = road ? CarFront : health ? HeartPulse : Compass;
-            return (
-              <Link className="topic panel" key={t.id} href={"/topics/" + t.id}>
-                {(road || health) && (
-                  <div
-                    className="art"
-                    style={{
-                      backgroundImage:
-                        "url(/" + (road ? "road" : "health") + ".svg)",
-                    }}
-                  />
-                )}
-                <header>
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="badge"
-                      style={{ color: t.color, background: t.color + "18" }}
-                    >
-                      <Icon size={24} />
-                    </div>
-                    <h3>{t.name}</h3>
-                  </div>
-                  <ChevronRight color="#979a9e" />
-                </header>
-                <p>{t.description}</p>
-                <small>
-                  <BookOpen size={16} />
-                  {books.filter((x) => x.topic === t.id).length} 本书 <span />
-                  <NotebookPen size={16} />
-                  {notes.filter((n) => n.topic === t.id).length} 条笔记
-                </small>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-      <Notes recent />
+          ))}
+      </div>
+      <h3>拓展方向</h3>
+      <div className="panel future">
+        <button onClick={() => open(true)}>
+          <Plus />
+          新增学习领域
+        </button>
+        {directions
+          .filter((d) => !topics.some((t) => t.name === d.name))
+          .map((d) => (
+            <button
+              key={d.name}
+              onClick={() => create(d.name, d.description).catch(report)}
+            >
+              <span>
+                {d.name}
+                <small>{d.description}</small>
+              </span>
+              <span className="action">激活</span>
+            </button>
+          ))}
+      </div>
       {show && (
-        <Modal title="新增领域" close={() => open(false)}>
-          <Form
-            label="创建领域"
-            save={async (p) => {
-              await api("topics", "POST", { ...p, color });
-              open(false);
-            }}
-          >
-            <input name="name" required maxLength={25} placeholder="领域名称" />
-            <textarea name="description" maxLength={100} placeholder="简介" />
-            <small>标签色</small>
-            <div className="flex gap-2">
-              {colors.map((c) => (
-                <button
-                  type="button"
-                  key={c}
-                  className="swatch"
-                  aria-label={c}
-                  style={{ background: c }}
-                  onClick={() => pick(c)}
-                >
-                  {color === c && <Check />}
-                </button>
-              ))}
-            </div>
+        <Modal title="新增学习领域" close={() => open(false)}>
+          <Form save={(p) => create(p.name, p.description)}>
+            <input name="name" required placeholder="领域名称" />
+            <textarea name="description" placeholder="你想研究什么？" />
           </Form>
         </Modal>
       )}

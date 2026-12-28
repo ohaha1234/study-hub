@@ -1,40 +1,25 @@
 "use client";
-import { usePathname } from "next/navigation";
+import { useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
 import { useState, useEffect, useRef, ReactNode } from "react";
 import {
-  BookOpen,
+  Moon,
+  Sun,
+  LayoutGrid,
   LibraryBig,
   Layers,
-  MessageSquareText,
-  LayoutGrid,
   MessageCirclePlus,
   X,
-  HardDrive,
   Plus,
   PenLine,
   Trash2,
 } from "lucide-react";
+import { Provider } from "./player";
 import { categories, Note, Book, Topic, statuses } from "@/lib/models";
-export async function api<T>(
-  url: string,
-  method = "GET",
-  value?: unknown,
-): Promise<T> {
-  const r = await fetch("/api/" + url, {
-    method,
-    body: value instanceof FormData ? value : JSON.stringify(value),
-    cache: "no-store",
-    keepalive: method === "PATCH",
-  });
-  const result = await r.json();
-  if (!r.ok) throw Error(result?.error || "无法加载内容");
-  if (
-    method !== "GET" &&
-    !(value && typeof value === "object" && "chapter" in value)
-  )
-    window.dispatchEvent(new Event("refresh-data"));
-  return result;
+import { api } from "@/lib/storage";
+export { api };
+export function useQuery(name: string) {
+  return useSearchParams().get(name) || "";
 }
 export function useList<T>(url: string) {
   const [items, set] = useState<T[]>([]);
@@ -51,10 +36,12 @@ export function useList<T>(url: string) {
     reload();
     window.addEventListener("refresh-data", reload);
     window.addEventListener("focus", reload);
+    window.addEventListener("storage", reload);
     return () => {
       n++;
       window.removeEventListener("refresh-data", reload);
       window.removeEventListener("focus", reload);
+      window.removeEventListener("storage", reload);
     };
   }, [url]);
   return items;
@@ -132,7 +119,7 @@ export function Form({
       }}
     >
       {children}
-      {error && <p className="text-red-700">{error}</p>}
+      {error && <p className="action">{error}</p>}
       <button disabled={busy} className="primary w-full">
         {busy ? "保存中…" : label}
       </button>
@@ -140,64 +127,107 @@ export function Form({
   );
 }
 const links = [
-  ["/", "关注领域", LayoutGrid],
-  ["/books", "我的书库", LibraryBig],
-  ["/vocab", "生词本", Layers],
-  ["/feedback", "反馈记录", MessageSquareText],
+  ["/", "领域", LayoutGrid],
+  ["/vocab", "复习", Layers],
+  ["/books", "书库", LibraryBig],
+  ["/feedback", "反馈", MessageCirclePlus],
 ] as const;
+function theme(dark: boolean) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", dark ? "#0E0E10" : "#F4F3EF");
+}
 export function Shell({ children }: { children: ReactNode }) {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const value = document.documentElement.dataset.theme === "dark";
+    setDark(value);
+    theme(value);
+  }, []);
+  function toggle() {
+    theme(!dark);
+    setDark(!dark);
+    try {
+      localStorage.setItem("study-hub:theme", dark ? "light" : "dark");
+    } catch {
+      toast("当前浏览器无法记住偏好");
+    }
+  }
+  const [off, offline] = useState(false);
   const path = usePathname(),
     [show, open] = useState(false),
     [msg, set] = useState("");
   useEffect(() => {
     let timer: number;
+    const sync = () => offline(!navigator.onLine);
+    sync();
+    window.addEventListener("online", sync);
+    window.addEventListener("offline", sync);
+    if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator)
+      navigator.serviceWorker
+        .register((process.env.NEXT_PUBLIC_BASE_PATH || "") + "/sw.js")
+        .catch(() => toast("离线缓存失败，请联网重试"));
+
     function notice(e: Event) {
       set((e as CustomEvent).detail);
       clearTimeout(timer);
       timer = window.setTimeout(() => set(""), 2600);
     }
     window.addEventListener("notice", notice);
-    return () => window.removeEventListener("notice", notice);
+    return () => {
+      window.removeEventListener("notice", notice);
+      window.removeEventListener("online", sync);
+      window.removeEventListener("offline", sync);
+    };
   }, []);
   return (
     <>
-      <aside>
-        <Link href="/" className="brand">
-          <BookOpen size={31} strokeWidth={2.3} />
-          <strong>知屿</strong>
-          <span>Study Hub</span>
-        </Link>
-        <nav>
-          {links.map(([url, name, Icon]) => (
+      <header className="mast">
+        <Link href="/">知屿 · Ying Studio</Link>
+        <div className="flex">
+          {path !== "/" && (
+            <button aria-label="提意见" onClick={() => open(true)}>
+              <MessageCirclePlus />
+            </button>
+          )}
+          <button
+            aria-label={dark ? "切换浅色模式" : "切换暗黑模式"}
+            onClick={toggle}
+          >
+            {dark ? <Sun /> : <Moon />}
+          </button>
+        </div>
+      </header>
+      <nav aria-label="主导航">
+        {links.map(([url, name, Icon]) => {
+          const active =
+            url === "/"
+              ? !/^\/(books|read|feedback|vocab)/.test(path)
+              : path.startsWith(url) ||
+                (url === "/books" && path.startsWith("/read"));
+          return (
             <Link
               key={url}
               href={url}
-              className={
-                (
-                  url === "/"
-                    ? path === "/" || path.startsWith("/topics")
-                    : path.startsWith(url)
-                )
-                  ? "active"
-                  : ""
-              }
+              aria-current={active ? "page" : undefined}
             >
               <Icon />
               {name}
             </Link>
-          ))}
-        </nav>
-        <small>
-          <HardDrive size={16} />
-          本地存储
-          <i />
-        </small>
-      </aside>
-      <main>{children}</main>
-      <button className="float" aria-label="提意见" onClick={() => open(true)}>
-        <MessageCirclePlus size={19} />
-        <span>提意见</span>
-      </button>
+          );
+        })}
+      </nav>
+      <Provider>
+        <main>
+          {off && (
+            <div role="status" className="mb-3 text-sm">
+              离线中 · 使用本机资料，朗读需已安装语音
+            </div>
+          )}
+          {children}
+        </main>
+      </Provider>
       {show && (
         <Modal close={() => open(false)} title="提意见 / 许愿">
           <Form
@@ -206,7 +236,7 @@ export function Shell({ children }: { children: ReactNode }) {
               await api("feedback", "POST", {
                 ...p,
                 path,
-                entity: path.split("/")[2] || "",
+                entity: new URLSearchParams(location.search).get("id") || "",
                 device:
                   (matchMedia("(pointer:coarse)").matches
                     ? "Mobile"
@@ -217,7 +247,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   innerHeight,
               });
               open(false);
-              toast("已提交反馈");
+              toast("已保存到本机反馈记录");
             }}
           >
             <div className="flex flex-wrap gap-2">
@@ -240,6 +270,13 @@ export function Shell({ children }: { children: ReactNode }) {
               required
             />
             <small>随反馈记录当前页面和设备尺寸</small>
+            <Link
+              href="/feedback"
+              className="action"
+              onClick={() => open(false)}
+            >
+              反馈记录
+            </Link>
           </Form>
         </Modal>
       )}
@@ -381,14 +418,14 @@ export function Options({ topics }: { topics: Topic[] }) {
 }
 export function Books({ books, topics }: { books: Book[]; topics: Topic[] }) {
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="shelf">
       {books.map((b) => (
-        <article className="panel flex gap-5 items-center" key={b.id}>
-          <Link href={"/books/" + b.id}>
+        <article className="book" key={b.id}>
+          <Link href={"/read/?id=" + b.id}>
             <Cover b={b} />
           </Link>
           <div className="flex-1 min-w-0">
-            <Link href={"/books/" + b.id}>
+            <Link href={"/read/?id=" + b.id}>
               <h3>{b.title}</h3>
               <small>
                 {b.author} · {b.format.toUpperCase()}
@@ -415,7 +452,7 @@ export function Books({ books, topics }: { books: Book[]; topics: Topic[] }) {
                 </select>
               ))}
             </div>
-            <Link className="action mt-2" href={"/books/" + b.id}>
+            <Link className="action mt-2" href={"/read/?id=" + b.id}>
               {b.status === "想读" ? "开始阅读" : "继续阅读"} →
             </Link>
           </div>

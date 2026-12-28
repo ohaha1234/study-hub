@@ -3,10 +3,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
-    "dev:lan": "next dev -H 0.0.0.0",
-    "build": "next build",
-    "start": "next start",
-    "postinstall": "node scripts/init.mjs"
+    "build": "next build && node scripts/precache.mjs",
+    "postinstall": "node scripts/init.mjs",
+    "test": "node scripts/test-learning.mjs"
   },
   "dependencies": {
     "@playwright/test": "^1.66.1",

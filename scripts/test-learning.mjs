@@ -1,0 +1,201 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
+import { mkdirSync } from "node:fs";
+mkdirSync(".tmp", { recursive: true });
+execFileSync(process.execPath, [
+  "node_modules/typescript/bin/tsc",
+  "--target",
+  "es2023",
+  "--module",
+  "commonjs",
+  "--strict",
+  "--skipLibCheck",
+  "--outDir",
+  ".tmp/tests",
+  "src/lib/learning/backup.ts",
+]);
+const require = createRequire(import.meta.url);
+const { empty, add, defaults } = require("../.tmp/tests/model.js");
+const { submit, undo, queue, stats, day } = require("../.tmp/tests/queue.js");
+const {
+  recall,
+  DAY,
+  schedule,
+  previewIntervals,
+} = require("../.tmp/tests/fsrs.js");
+const { inspect, backup } = require("../.tmp/tests/backup.js");
+const now = new Date("2026-01-01T08:00:00Z"),
+  zone = "Asia/Shanghai",
+  later = (ms) => new Date(+now + ms);
+function fixture(n = 1) {
+  const d = empty();
+  for (let i = 0; i < n; i++)
+    add(d, {
+      id: "word" + i,
+      word: "test" + i,
+      sense: "demo",
+      lang: "en",
+      meaning: "测试",
+      source: { id: "demo", title: "test" },
+      version: 1,
+      phonetic: "",
+      example: "Take a test.",
+    });
+  return d;
+}
+function attempt(i, index = 0, rating = "good", time = now, usedHint = false) {
+  return {
+    eventId: String(i),
+    sessionId: "one",
+    cardId: "word" + index + ":recognition",
+    timestamp: time.toISOString(),
+    timezone: zone,
+    localDate: day(time, 0, zone),
+    usedHint,
+    userResponse: "自评",
+    firstTryOutcome: usedHint
+      ? "assisted"
+      : rating === "again"
+        ? "independent_wrong"
+        : rating === "none"
+          ? "skipped"
+          : "independent_correct",
+    rating,
+    undone: false,
+  };
+}
+test("FSRS-5 initial ratings, R(S), read-only previews and retention", () => {
+  const p = fixture().progress[0],
+    copy = structuredClone(p);
+  assert.deepEqual(previewIntervals(p, now, defaults), [
+    600000,
+    DAY,
+    3 * DAY,
+    16 * DAY,
+  ]);
+  assert.deepEqual(copy, p);
+  assert.equal(recall(3, 3), 0.9);
+  assert(
+    previewIntervals(p, now, { ...defaults, desiredRetention: 0.97 })[2] <
+      3 * DAY,
+  );
+});
+test("independent, forgotten, assisted, corrected, next day, skipped", () => {
+  let d = submit(fixture(2), attempt(1));
+  d = submit(d, attempt(2, 0, "again", later(3 * DAY)));
+  assert.equal(d.progress[0].state, "relearning");
+  assert.equal(d.progress[0].lapses, 1);
+  d = submit(d, attempt(3, 1, "again", later(3 * DAY), true));
+  assert.equal(queue(d, later(3 * DAY + 599999), zone).items.length, 0);
+  d = submit(d, attempt(4, 0, "good", later(3 * DAY + 600000)));
+  d = submit(d, attempt(5, 1, "good", later(4 * DAY)));
+  const next = submit(d, attempt(6, 0, "none", later(4 * DAY)));
+  assert.deepEqual(next.progress, d.progress);
+  assert.deepEqual(
+    next.attempts.map((a) => a.firstTryOutcome),
+    [
+      "independent_correct",
+      "independent_wrong",
+      "assisted",
+      "independent_correct",
+      "independent_correct",
+      "skipped",
+    ],
+  );
+  assert.deepEqual(stats(next, later(4 * DAY), zone).overall, {
+    n: 3,
+    correct: 2,
+  });
+  assert.throws(() => submit(d, attempt(7, 0, "good", later(6 * DAY), true)));
+});
+test("idempotence after restart and undo restores previous due", () => {
+  const a = attempt(1),
+    first = submit(fixture(), a),
+    d = structuredClone(submit(first, attempt(2, 0, "again", later(8 * DAY))));
+  assert.equal(submit(d, a), d);
+  const reverted = undo(d);
+  assert.deepEqual(reverted.progress, first.progress);
+  assert(reverted.attempts[1].undone);
+  assert.equal(submit(reverted, d.attempts[1]), reverted);
+});
+function load(used, due, introduced) {
+  let d = fixture(due + used + 10);
+  d.progress.slice(0, due).forEach((p, i) =>
+    Object.assign(p, {
+      state: "review",
+      dueAt: later(-(i + 1) * DAY).toISOString(),
+    }),
+  );
+  for (let i = 0; i < used; i++)
+    d = submit(d, attempt(i, i + due, i < introduced ? "good" : "none"));
+  return d;
+}
+test("B20 used6 due40 => 14 due only and 26 outstanding", () => {
+  const d = load(6, 40, 0),
+    old = structuredClone(d.progress),
+    q = queue(d, now, zone);
+  assert.equal(q.items.length, 14);
+  assert.equal(q.oldest, 40);
+  assert.equal(q.backlog, 26);
+  assert(q.items.every((p) => p.state === "review"));
+  assert.deepEqual(d.progress, old);
+});
+test("B20 used16 due1 introduced3 => 1 + 2", () => {
+  const d = load(16, 1, 3);
+  assert.deepEqual(
+    queue(d, now, zone).items.map((p) => p.state),
+    ["review", "new", "new"],
+  );
+  d.policy.vacationMode = true;
+  assert.equal(queue(d, now, zone).items.length, 1);
+  d.policy.dailyBudget = 0;
+  assert.equal(queue(d, now, zone).items.length, 0);
+});
+test("JSON isolated replay, ID relations, queue, corruption and conflicts", () => {
+  const d = undo(
+    submit(submit(fixture(2), attempt(1)), attempt(2, 1, "again")),
+  );
+  const file = JSON.parse(JSON.stringify(backup(d)));
+  const restored = inspect(file, empty()).data;
+  assert.deepEqual(restored, d);
+  assert.deepEqual(queue(restored, now, zone), queue(d, now, zone));
+  assert.throws(() => inspect(file, submit(fixture(2), attempt("local"))));
+  file.data.progress[0].reps++;
+  assert.throws(() => inspect(file, empty()));
+});
+test("DST cutoff and midnight", () => {
+  assert.equal(
+    day(new Date("2026-03-08T07:59Z"), 4, "America/New_York"),
+    "2026-03-07",
+  );
+  assert.equal(
+    day(new Date("2026-03-08T08:00Z"), 4, "America/New_York"),
+    "2026-03-08",
+  );
+  assert.equal(day(later(8 * 3600000), 4, zone), "2026-01-01");
+});
+test("direction independent, sibling spacing and duplicate import", () => {
+  const d = fixture(2);
+  add(d, d.contents[0], "listening");
+  add(d, d.contents[0], "listening");
+  assert.equal(d.cards.length, 3);
+  const next = submit(d, attempt(1));
+  assert.equal(next.progress[2].reps, 0);
+  assert.equal(queue(next, now, zone).items[0].cardId, "word1:recognition");
+  assert.equal(d.progress[0].reps, 0);
+});
+test("7th day coverage excludes assisted then corrected", () => {
+  let d = fixture(10);
+  for (let i = 0; i < 10; i++) d = submit(d, attempt(i, i));
+  for (let i = 0; i < 9; i++)
+    d = submit(
+      d,
+      attempt(10 + i, i, i < 6 ? "good" : "again", later(7 * DAY), i === 8),
+    );
+  d = submit(d, attempt(20, 8, "good", later(7 * DAY + 600000)));
+  const result = stats(d, later(8 * DAY), zone);
+  assert.deepEqual(result.delayed, { n: 8, correct: 6 });
+  assert.equal(result.eligible, 10);
+});

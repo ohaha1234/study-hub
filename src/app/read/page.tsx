@@ -1,14 +1,9 @@
 "use client";
-import { useParams } from "next/navigation";
+import { useQuery } from "../ui";
+import { bytes, base } from "@/lib/storage/files";
+import { Suspense } from "react";
 import Link from "next/link";
-import {
-  useEffect,
-  useState,
-  useRef,
-  useLayoutEffect,
-  memo,
-  Fragment,
-} from "react";
+import { useEffect, useState, useRef, useLayoutEffect } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -18,76 +13,10 @@ import {
   Moon,
   Coffee,
 } from "lucide-react";
-import { api, report, Modal, Notes, Form, toast } from "../../ui";
+import { api, report, Modal, Notes, Form } from "../ui";
 import type { Book, Chapter } from "@/lib/models";
 import type { PDFDocumentProxy } from "pdfjs-dist";
-type Picked = { word: string; sentence: string };
-function Dictionary({
-  picked,
-  source,
-  book,
-  close,
-}: {
-  picked: Picked;
-  source: string;
-  book: string;
-  close: () => void;
-}) {
-  const [meaning, set] = useState(""),
-    [phonetic, pronounce] = useState(""),
-    [msg, say] = useState("查询中…");
-  useEffect(() => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6500);
-    fetch(
-      "https://api.dictionaryapi.dev/api/v2/entries/en/" +
-        encodeURIComponent(picked.word.toLowerCase()),
-      { signal: controller.signal, referrerPolicy: "no-referrer" },
-    )
-      .then((r) => r.json())
-      .then(([entry]) => {
-        const def = entry.meanings[0].definitions[0].definition;
-        pronounce(
-          entry.phonetic ||
-            entry.phonetics.find((p: { text: string }) => p.text)?.text ||
-            "",
-        );
-        set((old) => old || def);
-        say("");
-      })
-      .catch(() => say("暂时查不到释义，可手动填写或直接收藏。"));
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [picked]);
-  return (
-    <Modal title={picked.word} close={close}>
-      <small>{phonetic || msg}</small>
-      <blockquote>{picked.sentence}</blockquote>
-      <Form
-        label="加入生词本"
-        save={async () => {
-          await api("vocab", "POST", {
-            ...picked,
-            meaning,
-            phonetic,
-            book,
-            source,
-          });
-          close();
-          toast("已加入生词本");
-        }}
-      >
-        <textarea
-          value={meaning}
-          onChange={(e) => set(e.target.value)}
-          placeholder="补充释义…"
-        />
-      </Form>
-    </Modal>
-  );
-}
+import { Learning, Text } from "../words";
 function PdfPage({ doc, index }: { doc: PDFDocumentProxy; index: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -121,56 +50,38 @@ function PdfPage({ doc, index }: { doc: PDFDocumentProxy; index: number }) {
   }, [doc, index]);
   return <canvas className="w-full" ref={canvas} />;
 }
-const ChapterText = memo(function ChapterText({
-  chapter,
-  pick,
-}: {
-  chapter: Chapter;
-  pick: (value: Picked) => void;
-}) {
+function PdfText({ doc, index }: { doc: PDFDocumentProxy; index: number }) {
+  const [text, set] = useState("");
+  useEffect(() => {
+    let live = true;
+    doc
+      .getPage(index + 1)
+      .then((p) => p.getTextContent())
+      .then((c) => {
+        if (live)
+          set(
+            c.items
+              .map((x) => ("str" in x ? x.str : ""))
+              .join(" ")
+              .trim() || "本页没有可提取文字，请切回原页。",
+          );
+      })
+      .catch(report);
+    return () => {
+      live = false;
+    };
+  }, [doc, index]);
+  return <Text text={text} />;
+}
+export default function Page() {
   return (
-    <>
-      <h1>
-        {chapter.name.split(/([a-zA-Z]+(?:['’-][a-zA-Z]+)*)/).map((part, k) =>
-          k % 2 ? (
-            <button
-              key={k}
-              onClick={() => pick({ word: part, sentence: chapter.name })}
-            >
-              {part}
-            </button>
-          ) : (
-            part
-          ),
-        )}
-      </h1>
-      {chapter.paragraphs.map((p, i) => (
-        <p key={i}>
-          {p.split(/(?<=[.!?。！？])\s+/).map((sentence, j) => (
-            <Fragment key={j}>
-              {sentence
-                .split(/([a-zA-Z]+(?:['’-][a-zA-Z]+)*)/)
-                .map((part, k) =>
-                  k % 2 ? (
-                    <button
-                      key={k}
-                      onClick={() => pick({ word: part, sentence })}
-                    >
-                      {part}
-                    </button>
-                  ) : (
-                    part
-                  ),
-                )}{" "}
-            </Fragment>
-          ))}
-        </p>
-      ))}
-    </>
+    <Suspense fallback={<small>载入中…</small>}>
+      <Reader />
+    </Suspense>
   );
-});
-export default function Reader() {
-  const { id } = useParams<{ id: string }>(),
+}
+function Reader() {
+  const id = useQuery("id"),
     url = "books/" + id;
   const [b, set] = useState<Book>(),
     [chapters, load] = useState<Chapter[]>([]),
@@ -180,7 +91,8 @@ export default function Reader() {
     [theme, change] = useState("light"),
     [size, resize] = useState(20),
     [drawer, open] = useState(""),
-    [picked, pick] = useState<Picked>();
+    [flow, reflow] = useState(false),
+    [height, space] = useState(1.8);
   const pane = useRef<HTMLDivElement>(null),
     ratio = useRef(0),
     [offset, move] = useState(0);
@@ -188,6 +100,8 @@ export default function Reader() {
     chapter = chapters[index],
     page = pdf ? "第 " + (index + 1) + " 页" : chapter?.name;
   useEffect(() => {
+    if (!id) return;
+    fail("");
     let alive = true,
       dispose = () => {};
     async function start() {
@@ -200,13 +114,13 @@ export default function Reader() {
         count = list.length;
       } else {
         const engine = await import("pdfjs-dist/legacy/build/pdf.mjs");
-        engine.GlobalWorkerOptions.workerSrc = "/pdf.worker.mjs";
+        engine.GlobalWorkerOptions.workerSrc = base + "/pdf.worker.mjs";
         if (!alive) return;
         const task = engine.getDocument({
-          url: "/api/" + url + "/content",
-          cMapUrl: "/pdf/cmaps/",
+          data: await bytes(id),
+          cMapUrl: base + "/pdf/cmaps/",
           cMapPacked: true,
-          standardFontDataUrl: "/pdf/standard_fonts/",
+          standardFontDataUrl: base + "/pdf/standard_fonts/",
           isEvalSupported: false,
         });
         dispose = () => {
@@ -221,6 +135,7 @@ export default function Reader() {
       move(book.ratio);
       go(Math.min(book.chapter, count - 1));
       set(book);
+      space(Number(localStorage.getItem("spacing")) || 1.8);
       change(localStorage.getItem("theme") || "light");
       resize(Number(localStorage.getItem("size")) || 20);
       if (book.status === "想读")
@@ -285,7 +200,9 @@ export default function Reader() {
   if (!b)
     return (
       <div>
-        {error || "正在排版…"} <Link href="/books">返回书库</Link>
+        {error || "正在排版…"}
+        {error && <button onClick={() => location.reload()}>重试</button>}{" "}
+        <Link href="/books">返回书库</Link>
       </div>
     );
   const source = b.title + " · " + page;
@@ -305,76 +222,108 @@ export default function Reader() {
           笔记
         </button>
       </header>
-      <div className="paper" ref={pane}>
-        <article style={{ fontSize: size }}>
-          {pdf ? (
-            <PdfPage doc={pdf} index={index} />
-          ) : (
-            <>
-              <small>CHAPTER　{String(index + 1).padStart(2, "0")}</small>
-              <ChapterText chapter={chapter} pick={pick} />
-            </>
-          )}
-          <Notes book={id} topic={b.topic} source={source} />
-        </article>
-      </div>
-      <footer>
-        <div>
-          {!pdf && (
-            <>
-              <button
-                onClick={() => {
-                  resize(Math.max(15, size - 2));
-                  localStorage.setItem("size", String(Math.max(15, size - 2)));
-                }}
-              >
-                A−
-              </button>
-              <button
-                onClick={() => {
-                  resize(Math.min(34, size + 2));
-                  localStorage.setItem("size", String(Math.min(34, size + 2)));
-                }}
-              >
-                A+
-              </button>
-            </>
-          )}
-          {["light", "warm", "dark"].map((t, i) => {
-            const Icon = [Sun, Coffee, Moon][i];
-            return (
-              <button
-                key={t}
-                title={["浅色", "护眼", "暗色"][i]}
-                aria-pressed={theme === t}
-                onClick={() => {
-                  change(t);
-                  localStorage.setItem("theme", t);
-                }}
-              >
-                <Icon />
-              </button>
-            );
-          })}
+      <Learning source={source} book={id}>
+        <div className="paper" ref={pane}>
+          <article style={{ fontSize: size, lineHeight: height }}>
+            {pdf ? (
+              flow ? (
+                <PdfText key={index} doc={pdf} index={index} />
+              ) : (
+                <PdfPage doc={pdf} index={index} />
+              )
+            ) : (
+              <>
+                <small>CHAPTER　{String(index + 1).padStart(2, "0")}</small>
+                <h2>{chapter.name}</h2>
+                {chapter.paragraphs.map((text, i) => (
+                  <p key={i}>
+                    <Text text={text} />
+                  </p>
+                ))}
+              </>
+            )}
+            <Notes book={id} topic={b.topic} source={source} />
+          </article>
         </div>
-        <div>
-          <button disabled={!index} onClick={() => jump(index - 1)}>
-            <ChevronLeft />
-            {pdf ? "上一页" : "上一章"}
-          </button>
-          <small>
-            {index + 1} / {total}　
-            {Math.round(((index + (pdf ? 1 : offset)) / total) * 100)}%
-          </small>
-          <button
-            disabled={index === total - 1}
-            onClick={() => jump(index + 1)}
-          >
-            {pdf ? "下一页" : "下一章"}
-            <ChevronRight />
-          </button>
-        </div>
-      </footer>
+        <footer>
+          <div>
+            {pdf && (
+              <button onClick={() => reflow(!flow)}>
+                {flow ? "原页" : "文字"}
+              </button>
+            )}
+            {(!pdf || flow) && (
+              <>
+                <button
+                  aria-label="行距"
+                  onClick={() => {
+                    const h = height === 1.8 ? 2.2 : height === 2.2 ? 1.5 : 1.8;
+                    space(h);
+                    localStorage.setItem("spacing", String(h));
+                  }}
+                >
+                  ↕ {height}
+                </button>
+                <button
+                  onClick={() => {
+                    resize(Math.max(15, size - 2));
+                    localStorage.setItem(
+                      "size",
+                      String(Math.max(15, size - 2)),
+                    );
+                  }}
+                >
+                  A−
+                </button>
+                <button
+                  onClick={() => {
+                    resize(Math.min(34, size + 2));
+                    localStorage.setItem(
+                      "size",
+                      String(Math.min(34, size + 2)),
+                    );
+                  }}
+                >
+                  A+
+                </button>
+              </>
+            )}
+            {["light", "warm", "dark"].map((t, i) => {
+              const Icon = [Sun, Coffee, Moon][i];
+              return (
+                <button
+                  key={t}
+                  title={["浅色", "护眼", "暗色"][i]}
+                  aria-pressed={theme === t}
+                  onClick={() => {
+                    change(t);
+                    localStorage.setItem("theme", t);
+                  }}
+                >
+                  <Icon />
+                </button>
+              );
+            })}
+          </div>
+          <div>
+            <button disabled={!index} onClick={() => jump(index - 1)}>
+              <ChevronLeft />
+              {pdf ? "上一页" : "上一章"}
+            </button>
+            <small>
+              {index + 1} / {total}　
+              {Math.round(((index + (pdf ? 1 : offset)) / total) * 100)}%
+            </small>
+            <button
+              disabled={index === total - 1}
+              onClick={() => jump(index + 1)}
+            >
+              {pdf ? "下一页" : "下一章"}
+              <ChevronRight />
+            </button>
+          </div>
+        </footer>
+      </Learning>
       {drawer === "toc" && (
         <Modal title={pdf ? "跳转页码" : "章节目录"} close={() => open("")}>
           {pdf ? (
@@ -407,14 +356,6 @@ export default function Reader() {
         <Modal title={page} close={() => open("")}>
           <Notes book={id} topic={b.topic} source={source} />
         </Modal>
-      )}
-      {picked && (
-        <Dictionary
-          book={id}
-          source={source}
-          picked={picked}
-          close={() => pick(undefined)}
-        />
       )}
     </div>
   );

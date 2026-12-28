@@ -1,0 +1,278 @@
+{
+  "topics": [
+    {
+      "id": "autonomous-driving",
+      "name": "智驾",
+      "description": "自动驾驶技术、道路安全与风险研究",
+      "color": "#465A73"
+    },
+    {
+      "id": "health-insurance",
+      "name": "健康险",
+      "description": "健康保障、医疗服务与保险创新",
+      "color": "#4B6B5C"
+    }
+  ],
+  "podcasts": [
+    {
+      "id": "lex-438",
+      "topic": "智驾",
+      "title": "Autonomous Driving, End-to-End Neural Networks & Safety",
+      "link": "https://lexfridman.com/?p=5969",
+      "lang": "en-US",
+      "chapters": [
+        "The unseen cyclist",
+        "Learning to yield",
+        "Evidence of safety"
+      ],
+      "lines": [
+        {
+          "text": "Picture a delivery truck parked just short of a crosswalk.",
+          "zh": "想象一下，一辆送货车就停在人行横道前。"
+        },
+        {
+          "text": "You can't see a cyclist behind it, but you ease off the accelerator anyway.",
+          "zh": "你看不见车后的骑车人，却还是松了油门。"
+        },
+        {
+          "text": "What would it take for a neural network to do the same thing?",
+          "zh": "神经网络要具备什么能力才能做出同样的反应？"
+        },
+        {
+          "text": "Engineers call that gap in visibility an occlusion.",
+          "zh": "工程师把这种视野受阻的情况称作遮挡。"
+        },
+        {
+          "text": "The trick is to anticipate motion before there's anything to track.",
+          "zh": "难就难在还没看见目标时，就要预判它会怎么动。"
+        },
+        {
+          "text": "Suppose we train an end-to-end policy on a million uneventful trips.",
+          "zh": "假设我们用一百万次平安无事的行程来训练端到端策略。"
+        },
+        {
+          "text": "How many of those drivers actually had to yield to a cyclist?",
+          "zh": "其中有多少司机真的遇到过需要让行的骑车人？"
+        },
+        {
+          "text": "A rare encounter might barely register in the average training loss.",
+          "zh": "罕见的相遇场景对平均训练损失的影响可能微乎其微。"
+        },
+        {
+          "text": "We could replay it with the truck a few feet farther forward.",
+          "zh": "我们可以把货车往前挪几英尺，再回放这个场景。"
+        },
+        {
+          "text": "Now we're testing whether the model has learned a shortcut.",
+          "zh": "现在我们就在检验模型有没有靠取巧来做判断。"
+        },
+        {
+          "text": "A smooth ride alone tells us very little about safety.",
+          "zh": "单凭行驶平稳，很难判断是否安全。"
+        },
+        {
+          "text": "I'd want a baseline drawn from drivers on comparable roads.",
+          "zh": "我希望用在类似道路上行驶的司机作为比较基准。"
+        },
+        {
+          "text": "Otherwise, a shift toward quieter streets could look like a breakthrough.",
+          "zh": "否则，仅仅改走车少的路，看起来也可能像一次技术突破。"
+        },
+        {
+          "text": "Even a near miss deserves scrutiny if the cyclist had to swerve.",
+          "zh": "即使没有撞上，只要骑车人被迫急转避让，也值得仔细审查。"
+        },
+        {
+          "text": "Who had to change course to make that trip look uneventful?",
+          "zh": "究竟是谁改变了路线，才让这趟行程看似波澜不惊？"
+        }
+      ]
+    },
+    {
+      "id": "lex-189",
+      "topic": "健康险",
+      "title": "AI in Healthcare, Longevity & Risk Modeling",
+      "link": "https://lexfridman.com/david-sinclair/",
+      "lang": "en-US",
+      "chapters": [
+        "A puzzling signal",
+        "Risk over time",
+        "Testing the prediction"
+      ],
+      "lines": [
+        {
+          "text": "Imagine a clinic that can predict who will return within a month.",
+          "zh": "设想一家诊所能预测哪些人会在一个月内复诊。"
+        },
+        {
+          "text": "The first thing I'd ask is what counts as a return.",
+          "zh": "我首先会问，怎样才算复诊？"
+        },
+        {
+          "text": "A scheduled checkup tells a very different story from an emergency admission.",
+          "zh": "预约体检和急诊入院反映的情况截然不同。"
+        },
+        {
+          "text": "Yet both can leave a similar footprint in claims data.",
+          "zh": "但在理赔数据里，两者留下的记录可能很相似。"
+        },
+        {
+          "text": "An algorithm can pick up that pattern without understanding the distinction.",
+          "zh": "算法能学到规律，却未必分得清两者。"
+        },
+        {
+          "text": "Now stretch the time horizon from a month to a decade.",
+          "zh": "现在把观察期从一个月拉长到十年。"
+        },
+        {
+          "text": "Suddenly, longevity becomes part of the question.",
+          "zh": "这时，寿命也成了问题的一部分。"
+        },
+        {
+          "text": "Some people will switch insurers long before the study ends.",
+          "zh": "有些人早在研究结束前就换了保险公司。"
+        },
+        {
+          "text": "Their records go quiet, but their health risks don't disappear.",
+          "zh": "记录中断了，健康风险却没有消失。"
+        },
+        {
+          "text": "We need to account for that uncertainty when we estimate morbidity.",
+          "zh": "估计发病情况时，需要把这种不确定性考虑进去。"
+        },
+        {
+          "text": "Here's a simple way to check calibration.",
+          "zh": "有个简单办法可以检验模型的校准程度。"
+        },
+        {
+          "text": "Take everyone who got roughly the same risk score last year.",
+          "zh": "把去年风险评分相近的人放在一起。"
+        },
+        {
+          "text": "How often did the predicted event actually happen in that group?",
+          "zh": "这个群体中，预测事件实际发生的频率是多少？"
+        },
+        {
+          "text": "Try that again for people who just joined the plan.",
+          "zh": "再对刚投保的人做一次同样的检验。"
+        },
+        {
+          "text": "That's where a seemingly reliable forecast can start to unravel.",
+          "zh": "看似可靠的预测，可能恰恰在这里开始失准。"
+        }
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "news0",
+      "topic": "智驾",
+      "title": "Waymo 年度回顾：服务从 5 城扩至 15 城",
+      "summary": "跨城市比较事故率时，需拆分新城里程和成熟运营区里程。",
+      "en": "Waymo expanded from five cities to fifteen. Compare mileage in new markets separately.",
+      "source": "Waymo · 2026",
+      "url": "https://waymo.com/blog/2026/12/2026-year-in-review/",
+      "minutes": 1
+    },
+    {
+      "id": "news1",
+      "topic": "智驾",
+      "title": "冬季路况下，无人车何时停运？",
+      "summary": "Waymo 介绍恶劣天气应对措施，评估冬季表现还需要看停运期间的暴露缺口。",
+      "en": "Waymo outlines winter operations. Consider the hours when service is suspended.",
+      "source": "Waymo · 2026",
+      "url": "https://waymo.com/blog/2026/11/winter-weather-preparedness/",
+      "minutes": 1
+    },
+    {
+      "id": "news2",
+      "topic": "智驾",
+      "title": "伦敦路测进入有人监督阶段",
+      "summary": "Waymo 在伦敦启动配备安全员的自动驾驶测试，需区分监督测试与无人运营。",
+      "en": "Waymo began supervised autonomous testing in London. Separate these miles from driverless operations.",
+      "source": "Waymo · 2026",
+      "url": "https://waymo.com/blog/shorts/autonomous-driving-in-london/",
+      "minutes": 1
+    },
+    {
+      "id": "news3",
+      "topic": "健康险",
+      "title": "美国医保市场公布 2027 年计划与价格",
+      "summary": "CMS 披露可选计划及补贴后负担，比较保费时需区分挂牌价格与个人实缴。",
+      "en": "CMS released marketplace prices for 2027. Distinguish full premiums from payments after subsidies.",
+      "source": "CMS · 2026",
+      "url": "https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0",
+      "minutes": 1
+    },
+    {
+      "id": "news4",
+      "topic": "健康险",
+      "title": "交易平台拟前置核验补贴资格",
+      "summary": "CMS 提出在参保前增加资格核验环节，关注投保流程对续保的影响。",
+      "en": "CMS proposed earlier eligibility checks. Watch how the process affects renewals.",
+      "source": "CMS · 2026",
+      "url": "https://www.cms.gov/newsroom/fact-sheets/exchange-pre-eligibility-verification-proposed-rule-cms-9873-p",
+      "minutes": 1
+    },
+    {
+      "id": "news5",
+      "topic": "健康险",
+      "title": "事前授权提速，急件时限缩至 72 小时",
+      "summary": "CMS 介绍适用支付方的医疗服务审批时限，普通申请为七个自然日。",
+      "en": "CMS outlines prior authorization deadlines for affected payers. Urgent requests have a seventy two hour limit.",
+      "source": "CMS · 2026",
+      "url": "https://www.cms.gov/newsroom/blog/moving-prior-authorization-21st-century",
+      "minutes": 1
+    }
+  ],
+  "books": [
+    {
+      "id": "signals",
+      "title": "Signals of Change",
+      "author": "Study Hub",
+      "format": "epub",
+      "topic": "autonomous-driving",
+      "status": "在读",
+      "chapter": 0,
+      "ratio": 0,
+      "progress": 0
+    }
+  ],
+  "vocab": [
+    {
+      "word": "occlusion",
+      "meaning": "遮挡 · obstruction of a line of sight",
+      "sentence": "Engineers call that gap in visibility an occlusion.",
+      "phonetic": "/əˈkluːʒən/",
+      "source": "Lex 主题精听 · Autonomous Driving, End-to-End Neural Networks & Safety"
+    },
+    {
+      "word": "anticipate",
+      "meaning": "预判 · expect something in advance",
+      "sentence": "The trick is to anticipate motion before there's anything to track.",
+      "phonetic": "/ænˈtɪsɪpeɪt/",
+      "source": "Lex 主题精听 · Autonomous Driving, End-to-End Neural Networks & Safety"
+    },
+    {
+      "word": "scrutiny",
+      "meaning": "仔细审查 · close examination",
+      "sentence": "Even a near miss deserves scrutiny if the cyclist had to swerve.",
+      "phonetic": "/ˈskruːtəni/",
+      "source": "Lex 主题精听 · Autonomous Driving, End-to-End Neural Networks & Safety"
+    },
+    {
+      "word": "morbidity",
+      "meaning": "发病情况 · occurrence of illness",
+      "sentence": "We need to account for that uncertainty when we estimate morbidity.",
+      "phonetic": "/mɔːrˈbɪdəti/",
+      "source": "Lex 主题精听 · AI in Healthcare, Longevity & Risk Modeling"
+    },
+    {
+      "word": "calibration",
+      "meaning": "校准 · agreement between predictions and observations",
+      "sentence": "Here's a simple way to check calibration.",
+      "phonetic": "/ˌkælɪˈbreɪʃən/",
+      "source": "Lex 主题精听 · AI in Healthcare, Longevity & Risk Modeling"
+    }
+  ]
+}

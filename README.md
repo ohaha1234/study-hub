@@ -1,16 +1,17 @@
 # 知屿 · Study Hub
 
-使用 Node.js 22 和 npm。首次安装执行 `npm ci`，随后运行 `npm run dev`，打开 http://127.0.0.1:3000 。初始化脚本只补齐缺失的初始数据。生产模式使用 `npm run build` 和 `npm start -- -H 127.0.0.1`。
+Node 22。执行 `npm ci`、`npm test`、`npm run dev`。本地开发地址为 http://127.0.0.1:3000 。生产构建使用 `npm run build`，静态站点输出到 `out/`。发布前用 `NEXT_PUBLIC_BASE_PATH=/study-hub npm run build` 模拟 Pages。构建会根据导出文件生成带版本的离线清单。不要直接发布 public 目录。
 
-## 手机访问
+本机安装 Playwright Chromium 后，运行 `node scripts/test-static.mjs`。子路径构建须给测试命令传同一个 NEXT_PUBLIC_BASE_PATH。测试只在回环地址临时提供 out/。GitHub Pages 选择 GitHub Actions 来源，main 推送或手动触发工作流。
 
-在可信 Wi-Fi 内运行 `npm run dev:lan`。Mac 可用 `ipconfig getifaddr en0` 查看 Wi-Fi 地址，若为空请查看系统设置中的 Wi-Fi 详情。iPhone 在同一网络用 Safari 打开 http://Mac地址:3000 ，点分享，添加到主屏幕。Mac 需保持唤醒，允许局域网连接。跨设备切换时先等待一秒再打开另一端，已打开的阅读页需刷新。
+## 离线与隐私
 
-默认没有密码，局域网内可访问该端口的人都能读取和修改数据。可在项目 .env.local 中设置 STUDY_PASSWORD 为自选强 ASCII 密码，重启后用 study 登录。HTTP 不加密，请仅在私人网络使用，勿转发端口。只导入可信文件。查词只向 dictionaryapi.dev 发送所点英文词，无法联网时可自行填写。
+首次联网打开后等待缓存完成，在 Safari 添加到主屏幕，在常用入口导入文件。不同浏览器、设备、主屏幕容器的存储可能相互隔离。清除网站数据会同时清除本机进度和附件，请另存原件。旧版服务器目录不会自动上传或迁移。
 
-## 数据
+- 书库多选 EPUB/PDF，按文件内容去重。EPUB 提取正文和目录，不执行内嵌脚本。PDF 原页保留原书字体，有文本层时可切到文字模式。加密书不支持。点词优先使用本机词典，联网时缺词会向 dictionaryapi.dev 查询该词。
+- Lex 双语学习稿为主题改编。可导入 MP3/M4A 和逐字稿，每行开头用 [00:05.5] 标记句首。没有标记时按句长估算。离线请导入本机音频，远程 URL 需要网络。朗读、听音题和简报依赖设备已安装的系统语音。资讯使用示例和手动添加的文章。
+- 浏览器 localStorage 保存记录，IndexedDB 保存大文件。学习 JSON 含完整词库、作答、快照和策略，不包含书籍、音频、反馈和笔记。恢复会先在内存回放历史，发现冲突或缺少本机记录会中止。确认后可在策略设置下载恢复前的副本。反馈仅存本机，转发前检查上下文。
 
-- src/lib/storage/index.ts 封装本地读写，单进程运行。备份需同时保留 data、uploads/books 和 feedback 下的内容。
-- 上传限每本 64 MB。EPUB 按 spine 排序，使用目录和标题，保留文字，忽略原排版、图片与脚本。不支持加密书。PDF.js 在浏览器逐页绘制。
-- 进度按章节等权和章内滚动比例计算，PDF 按页计算。书库中的阅读状态可独立调整。
-- feedback/FEEDBACK_QUEUE.md 为提交时的追加记录。列表取 data/feedback.json 中的 status。第二、三期入口仅展示规划。当前版本需要连接 Mac，无离线书库。
+## 复习规则
+
+调度依据 [FSRS-5 参数及公式](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm/0eb4a73e143e81ab9b1fea6c6f8e431762902956)。每个方向单独排期，使用实际间隔，不加随机扰动。忘记和辅助学习均安排 10 分钟后无提示再试，初答单独保留。预估每分钟 3 题。每日按首次使用时区 4 点日切，默认 20 次、最多 5 张新卡。跳过算一次尝试，当日不再出该题，未改记忆状态。第 7 日指标仅统计自然排期中当日首次独立回答，同时列覆盖数，不能解释为未经复习的保持率。

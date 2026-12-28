@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { Books, useList, api, Options, report, toast } from "../ui";
+import { Books, useList, api, Options } from "../ui";
 import { Book, Topic, statuses } from "@/lib/models";
 import { UploadCloud } from "lucide-react";
 export default function Library() {
@@ -15,29 +15,57 @@ export default function Library() {
     () => set(new URLSearchParams(location.search).get("topic") || ""),
     [],
   );
+  const [result, msg] = useState("");
   async function upload(files: FileList) {
     if (busy) return;
     wait(true);
     const list = Array.from(files);
+    let added = 0,
+      skipped = 0;
+    const failed: string[] = [];
     for (const file of list) {
       const data = new FormData();
       data.set("topic", topic);
       data.set("file", file);
       try {
-        await api("books", "POST", data);
+        if (await api("books", "POST", data)) added++;
+        else skipped++;
         search("");
         filter("");
         limit("*");
-        toast("已加入书库");
+        msg(
+          "已处理 " + (added + skipped + failed.length) + " / " + list.length,
+        );
       } catch (e) {
-        report(e);
+        failed.push(file.name);
       }
     }
+    msg(
+      "已导入 " +
+        added +
+        " 本，重复 " +
+        skipped +
+        " 本，失败 " +
+        failed.length +
+        " 本 " +
+        failed.join("、"),
+    );
     wait(false);
   }
   return (
     <div className="stack">
-      <h1>我的书库</h1>
+      <header>
+        <h1>我的书库</h1>
+      </header>
+      <p>
+        <small>
+          Mac 随身书架 · 已核对 90 本。选择文件时按 ⇧⌘G 粘贴路径，⌘A
+          全选。文件仅保存在本机，按内容去重。
+        </small>
+        <br />
+        ~/Documents/Codex/2026-12-25/zlibrary/outputs/随身书架
+      </p>
+      {result && <p role="status">{result}</p>}
       <section
         className="panel space-y-4"
         onDragOver={(e) => e.preventDefault()}
@@ -58,7 +86,7 @@ export default function Library() {
         <label className="drop">
           <UploadCloud size={28} />
           {busy ? "正在导入…" : "点击选择或拖放电子书"}
-          <small>EPUB / PDF · 每本最多 64 MB</small>
+          <small>EPUB / PDF · 支持多选</small>
           <input
             className="sr-only"
             disabled={busy}
@@ -100,6 +128,17 @@ export default function Library() {
             <Options topics={topics} />
           </select>
         </div>
+        {(q || status || area !== "*") && (
+          <button
+            onClick={() => {
+              search("");
+              filter("");
+              limit("*");
+            }}
+          >
+            清除筛选
+          </button>
+        )}
         <Books
           books={books.filter(
             (b) =>
