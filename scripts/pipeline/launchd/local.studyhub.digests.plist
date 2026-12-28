@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>NEXT_PUBLIC_BASE_PATH</key>
+		<string>/study-hub</string>
+		<key>PATH</key>
+		<string>/Users/yingzhang/.local/node/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+	</dict>
+	<key>Label</key>
+	<string>local.studyhub.digests</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/yingzhang/.local/node/bin/node</string>
+		<string>scripts/pipeline/update-digests.mjs</string>
+		<string>--publish</string>
+	</array>
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict>
+			<key>Hour</key>
+			<integer>6</integer>
+			<key>Minute</key>
+			<integer>10</integer>
+		</dict>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>/Users/yingzhang/.gemini/antigravity/scratch/study-hub</string>
+</dict>
+</plist>

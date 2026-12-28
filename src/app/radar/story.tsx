@@ -164,19 +164,26 @@ function Voice({ episode: e }: { episode: Episode }) {
   );
 }
 function Story({ e }: { e: Episode }) {
+  const [fallback, setFallback] = useState(false);
   return (
     <div className="v7-story">
       <p>{e.hook}</p>
-      {e.audioUrl ? (
-        <audio
-          controls
-          preload="none"
-          src={
-            e.audioUrl.startsWith("/")
-              ? (process.env.NEXT_PUBLIC_BASE_PATH || "") + e.audioUrl
-              : e.audioUrl
-          }
-        />
+      {e.audioUrl && !fallback ? (
+        <>
+          <audio
+            onError={() => setFallback(true)}
+            controls
+            preload="none"
+            src={
+              e.audioUrl.startsWith("/")
+                ? (process.env.NEXT_PUBLIC_BASE_PATH || "") + e.audioUrl
+                : e.audioUrl
+            }
+          />
+          <button onClick={() => setFallback(true)}>
+            切换至分节朗读与双语复习
+          </button>
+        </>
       ) : (
         <Voice episode={e} />
       )}

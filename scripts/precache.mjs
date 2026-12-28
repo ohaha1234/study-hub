@@ -48,3 +48,9 @@ fs.writeFileSync(
     .replace("/*VERSION*/", hash.digest("hex").slice(0, 16)),
 );
 console.log(files.length, "offline assets");
+for (const { audioUrl } of JSON.parse(
+  fs.readFileSync("data/kyh-stories.json", "utf8"),
+).episodes) {
+  if (audioUrl?.startsWith("/") && !files.includes(audioUrl.slice(1)))
+    throw Error("Missing KYH export");
+}

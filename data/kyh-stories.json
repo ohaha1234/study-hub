@@ -111,7 +111,8 @@
       "id": "ep01",
       "episodeNo": 1,
       "publishedAt": "2026-12-28",
-      "durationEstMin": 4
+      "durationEstMin": 4,
+      "audioUrl": "/audio/kyh/ep01.m4a"
     },
     {
       "title": "风险调节与撇脂博弈",
@@ -203,7 +204,8 @@
       "id": "ep02",
       "episodeNo": 2,
       "publishedAt": "2026-12-28",
-      "durationEstMin": 4
+      "durationEstMin": 4,
+      "audioUrl": "/audio/kyh/ep02.m4a"
     }
   ]
 }

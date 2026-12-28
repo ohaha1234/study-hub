@@ -53,7 +53,9 @@ export default function Invest() {
         <div className="v7-grid">
           {[x, y].map((q, i) => (
             <div key={q.unit}>
-              <small>{i ? "国际金价折算 · CNY/g" : "XAU/USD · USD/oz"}</small>
+              <small>
+                {i ? "国际金价折算 · CNY/g" : "XAU/USD · spot · USD/oz"}
+              </small>
               <h2>
                 {q.value.toFixed(2)}{" "}
                 <small>
@@ -70,6 +72,10 @@ export default function Invest() {
         <a href={y.sge.url}>
           {y.sge.source}　{y.sge.value} 元/克 · {pct(y.sge.change)} ↗
         </a>
+        <p>
+          境内溢价 {pct(100 * (y.sge.value / y.value - 1))}
+          （同日参考，收盘时点不同）
+        </p>
         <p>
           <small>
             {market.dataNote} 更新于{" "}
