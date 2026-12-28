@@ -338,7 +338,8 @@ function Settings({ db, close }: { db: Library; close: () => void }) {
       </button>
       <small className="block">
         日切按 {zone()}。学习 JSON
-        含原句、作答与策略，请私密保存。书籍、录音和笔记不在此备份内。
+        含原句、作答与策略，请私密保存。包含预约单、划线与读书笔记。同 ID
+        以本机为准。书籍文件、录音与观后锐评需另存。
       </small>
       <button
         className="chip"

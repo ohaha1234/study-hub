@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
 import { Volume2, Plus, Upload, Copy } from "lucide-react";
-import pack from "../../../data/culture-packs.json";
+import Wishes from "../wishes";
+import first from "../../../data/culture-packs.json";
 import {
   collect,
   sceneContent,
@@ -16,8 +17,10 @@ import { Modal, report, toast, useList } from "../ui";
 import { usePlayer } from "../player";
 import Photo from "../photo";
 
-const scenes = pack.cards.map((c) => sceneContent(pack.title, c));
-const noteKey = "study-hub:note:" + pack.title;
+const episodes = [
+  { ...first, point: "准备得太充分，反而听不进对方的话。" },
+  ...first.episodes,
+];
 const draftKey = "study-hub:mines";
 function save(c: Content, known = false) {
   const db = read();
@@ -48,7 +51,14 @@ function Actions({ c, items }: { c: Content; items: Content[] }) {
   );
 }
 
-function Reflection({ items }: { items: Content[] }) {
+function Reflection({
+  items,
+  pack,
+}: {
+  items: Content[];
+  pack: (typeof episodes)[number];
+}) {
+  const noteKey = "study-hub:note:" + pack.title;
   const [note, set] = useState("");
   useEffect(() => set(localStorage.getItem(noteKey) || ""), []);
   return (
@@ -79,7 +89,7 @@ function Reflection({ items }: { items: Content[] }) {
         保存本集笔记
       </button>
       <h3>Register Shift · 同一个观点</h3>
-      <p>准备得太充分，反而听不进对方的话。</p>
+      <p>{pack.point}</p>
       {pack.registers.map((r, i) => {
         const [before, after] = r.example.split(r.focus);
         const c = sceneContent(pack.title, {
@@ -88,14 +98,17 @@ function Reflection({ items }: { items: Content[] }) {
           word: r.focus,
           meaning: r.label + " · " + r.tone,
           type: "语域对照",
-          literal: "过度准备可能妨碍倾听。",
+          literal: pack === episodes[0] ? "过度准备可能妨碍倾听。" : pack.point,
           scene: "观后锐评 · 原创示例",
-          test: [
-            "I kind of missed the point.",
-            "A tight deadline may limit our ability to consult residents.",
-            "The new help desk quietly dispenses with the help.",
-          ][i],
-          key: r.tone,
+          test:
+            pack !== episodes[0]
+              ? r.example.replace(r.focus, "_____")
+              : [
+                  "I kind of missed the point.",
+                  "A tight deadline may limit our ability to consult residents.",
+                  "The new help desk quietly dispenses with the help.",
+                ][i],
+          key: pack === episodes[0] ? r.tone : r.focus + " · " + r.tone,
         });
         return (
           <div className="shift" key={r.label}>
@@ -360,6 +373,9 @@ function Mine({
   );
 }
 export default function Culture({ mining }: { mining: boolean }) {
+  const [episode, switchTo] = useState(0);
+  const pack = episodes[episode],
+    scenes = pack.cards.map((c) => sceneContent(pack.title, c));
   const items = useList<Content>("vocab"),
     player = usePlayer();
   const [open, show] = useState(false),
@@ -414,14 +430,28 @@ export default function Culture({ mining }: { mining: boolean }) {
         </>
       ) : (
         <>
+          <div className="episode-tabs">
+            {episodes.map((ep, i) => (
+              <button
+                key={ep.title}
+                aria-pressed={episode === i}
+                onClick={() => switchTo(i)}
+              >
+                {ep.title.slice(-6)}
+              </button>
+            ))}
+          </div>
           <div className="showtitle">
             <div>
               <h1>The Rehearsal</h1>
-              <p>S01E01 · {pack.episode}</p>
+              <p>
+                {pack.title.slice(-6)} · {pack.episode}
+              </p>
               <small>文化潜台词伴看包　/　{scenes.length} 张</small>
             </div>
-            <div className="orange" aria-hidden="true" />
+            <Wishes />
           </div>
+          <small>词条摘自本集对白 · 场景解读、迁移例句与语域练习为原创</small>
           {scenes.map((c, i) => (
             <article className="panel scene" key={c.id}>
               <header>
@@ -466,7 +496,7 @@ export default function Culture({ mining }: { mining: boolean }) {
               </a>
             ))}
           </details>
-          <Reflection items={items} />
+          <Reflection key={pack.title} pack={pack} items={items} />
         </>
       )}
     </div>

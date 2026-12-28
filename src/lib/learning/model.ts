@@ -80,7 +80,33 @@ export type ScheduleSnapshot = {
   scheduledDueAt: string;
   policy: Policy;
 };
+export const kinds = ["剧集/电影", "播客", "书籍"] as const;
+export const stages = ["待准备", "已就绪", "已完成"] as const;
+export const colors = ["琥珀黄", "薄荷绿", "淡粉"] as const;
+export type Wish = {
+  id: string;
+  title: string;
+  detail: string;
+  type: (typeof kinds)[number];
+  status: (typeof stages)[number];
+  time: string;
+};
+export type Annotation = {
+  id: string;
+  book: string;
+  topic: string;
+  source: string;
+  kind: string;
+  time: string;
+  body: string;
+  chapter?: number;
+  start?: number;
+  quote?: string;
+  color?: (typeof colors)[number];
+};
 export type Library = {
+  notes?: Annotation[];
+  wishes?: Wish[];
   contents: Content[];
   cards: Card[];
   progress: Progress[];

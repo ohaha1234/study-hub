@@ -69,6 +69,7 @@ export function difficulty(w: string) {
 }
 type Picked = { word: string; sentence: string };
 const C = createContext<{
+  keyboard: boolean;
   level: number;
   known: Set<string>;
   pick: (p: Picked) => void;
@@ -88,13 +89,29 @@ export function Learning({
     [picked, pick] = useState<Picked>(),
     rows = useList<Word>("vocab");
   useEffect(() => set(Number(localStorage.getItem("level") ?? 2)), []);
+  // Focusable inline elements swallow native drag selection in Chromium.
+  // Enable their tab stops only when navigating with the keyboard.
+  const [keyboard, setKeyboard] = useState(false);
+  useEffect(() => {
+    const keys = (e: KeyboardEvent) => {
+      if (e.key === "Tab") setKeyboard(true);
+    };
+    const pointer = () => setKeyboard(false);
+    document.addEventListener("keydown", keys, true);
+    document.addEventListener("pointerdown", pointer, true);
+    return () => {
+      document.removeEventListener("keydown", keys, true);
+      document.removeEventListener("pointerdown", pointer, true);
+    };
+  }, []);
   const value = useMemo(
     () => ({
       level,
+      keyboard,
       known: new Set(rows.filter((w) => w.known).map((w) => w.word)),
       pick,
     }),
-    [level, rows],
+    [level, rows, keyboard],
   );
   return (
     <C.Provider value={value}>
@@ -147,17 +164,69 @@ export function Learning({
     </C.Provider>
   );
 }
-export const Text = memo(function Text({ text }: { text: string }) {
-  const { known, level, pick } = useContext(C);
+export function useLookup() {
+  return useContext(C).pick;
+}
+type Mark = { id: string; start: number; quote: string; color: string };
+export const Text = memo(function Text({
+  text,
+  base = 0,
+  marks = [],
+}: {
+  text: string;
+  base?: number;
+  marks?: Mark[];
+}) {
+  let cursor = base;
+  function paint(part: string) {
+    const left = cursor,
+      right = (cursor += part.length);
+    const hits = marks.filter(
+      (m) => m.start < right && m.start + m.quote.length > left,
+    );
+    if (!hits.length) return part;
+    const points = [
+      ...new Set([
+        left,
+        right,
+        ...hits.flatMap((m) => [
+          Math.max(left, m.start),
+          Math.min(right, m.start + m.quote.length),
+        ]),
+      ]),
+    ].sort((a, b) => a - b);
+    return points.slice(1).map((end, i) => {
+      const start = points[i],
+        m = hits.find(
+          (x) => x.start <= start && x.start + x.quote.length >= end,
+        ),
+        slice = part.slice(start - left, end - left);
+      return m ? (
+        <mark key={start} data-note={m.id} data-color={m.color}>
+          {slice}
+        </mark>
+      ) : (
+        slice
+      );
+    });
+  }
+  const { known, level, pick, keyboard } = useContext(C);
   return (
     <>
-      {text.split(/(?<=[.!?。])\s+/).map((sentence, i) => (
+      {text.split(/(?<=[.!?。])(?=\s)/).map((sentence, i) => (
         <span key={i}>
-          {i ? " " : ""}
           {sentence.split(/([a-zA-Z]+(?:['’-][a-zA-Z]+)*)/).map((part, k) => {
             const word = part.toLowerCase();
             return k % 2 ? (
-              <button
+              <span
+                role="button"
+                tabIndex={keyboard ? 0 : undefined}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.currentTarget.click();
+                  }
+                }}
                 key={k}
                 className={
                   "term " +
@@ -166,14 +235,19 @@ export const Text = memo(function Text({ text }: { text: string }) {
                     : "")
                 }
                 onClick={(e) => {
+                  if (
+                    !window.getSelection()?.isCollapsed ||
+                    (e.target as Element).closest("[data-note]")
+                  )
+                    return;
                   e.stopPropagation();
                   pick({ word, sentence });
                 }}
               >
-                {part}
-              </button>
+                {paint(part)}
+              </span>
             ) : (
-              part
+              paint(part)
             );
           })}
         </span>

@@ -14,6 +14,7 @@ import {
   PenLine,
   Trash2,
 } from "lucide-react";
+import { media } from "@/lib/storage/files";
 import { Provider } from "./player";
 import { categories, Note, Book, Topic, statuses } from "@/lib/models";
 import { api } from "@/lib/storage";
@@ -174,8 +175,11 @@ export function Shell({ children }: { children: ReactNode }) {
       clearTimeout(timer);
       timer = window.setTimeout(() => set(""), 2600);
     }
+    const feedback = () => open(true);
+    window.addEventListener("reader-feedback", feedback);
     window.addEventListener("notice", notice);
     return () => {
+      window.removeEventListener("reader-feedback", feedback);
       window.removeEventListener("notice", notice);
       window.removeEventListener("online", sync);
       window.removeEventListener("offline", sync);
@@ -186,7 +190,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className="mast">
         <Link href="/">知屿 · Ying Studio</Link>
         <div className="flex">
-          {path !== "/" && (
+          {path !== "/" && !path.startsWith("/read") && (
             <button aria-label="提意见" onClick={() => open(true)}>
               <MessageCirclePlus />
             </button>
@@ -353,6 +357,7 @@ export function Notes({
               </button>
             </div>
           </header>
+          {n.quote && <blockquote>{n.quote}</blockquote>}
           <p className="whitespace-pre-wrap">{n.body}</p>
         </div>
       ))}
@@ -366,7 +371,7 @@ export function Notes({
               await api(
                 edit.id ? "notes/" + edit.id : "notes",
                 edit.id ? "PATCH" : "POST",
-                { ...p, topic, book, source },
+                edit.id ? p : { ...p, topic, book, source },
               );
               set(null);
             }}
@@ -389,6 +394,22 @@ export function Notes({
   );
 }
 export function Cover({ b }: { b: Book }) {
+  const [image, setImage] = useState("");
+  useEffect(() => {
+    if (b.cover)
+      media("cover:" + b.id)
+        .then(setImage)
+        .catch(() => setImage(""));
+  }, [b.id, b.cover]);
+  if (image)
+    return (
+      <img
+        className="cover actual"
+        src={image}
+        alt=""
+        onError={() => setImage("")}
+      />
+    );
   return (
     <div className="cover" aria-hidden>
       <b>{b.title}</b>
@@ -423,6 +444,14 @@ export function Books({ books, topics }: { books: Book[]; topics: Topic[] }) {
         <article className="book" key={b.id}>
           <Link href={"/read/?id=" + b.id}>
             <Cover b={b} />
+            <span className="badge">
+              {b.status === "已读完" || b.progress >= 1
+                ? "已读完"
+                : b.progress
+                  ? Math.max(1, Math.floor(b.progress * 100)) + "%"
+                  : "未开始"}
+            </span>
+            <progress max={1} value={b.status === "已读完" ? 1 : b.progress} />
           </Link>
           <div className="flex-1 min-w-0">
             <Link href={"/read/?id=" + b.id}>
@@ -431,30 +460,29 @@ export function Books({ books, topics }: { books: Book[]; topics: Topic[] }) {
                 {b.author} · {b.format.toUpperCase()}
               </small>
             </Link>
-            <Progress b={b} />
-            <div className="flex gap-1">
-              {["status", "topic"].map((k) => (
-                <select
-                  key={k}
-                  aria-label={k}
-                  value={b[k as "status" | "topic"]}
-                  onChange={(e) =>
-                    api("books/" + b.id, "PATCH", {
-                      [k]: e.target.value,
-                    }).catch(report)
-                  }
-                >
-                  {k === "status" ? (
-                    statuses.map((s) => <option key={s}>{s}</option>)
-                  ) : (
-                    <Options topics={topics} />
-                  )}
-                </select>
-              ))}
-            </div>
-            <Link className="action mt-2" href={"/read/?id=" + b.id}>
-              {b.status === "想读" ? "开始阅读" : "继续阅读"} →
-            </Link>
+            <details>
+              <summary>管理</summary>
+              <div className="flex gap-1">
+                {["status", "topic"].map((k) => (
+                  <select
+                    key={k}
+                    aria-label={k}
+                    value={b[k as "status" | "topic"]}
+                    onChange={(e) =>
+                      api("books/" + b.id, "PATCH", {
+                        [k]: e.target.value,
+                      }).catch(report)
+                    }
+                  >
+                    {k === "status" ? (
+                      statuses.map((s) => <option key={s}>{s}</option>)
+                    ) : (
+                      <Options topics={topics} />
+                    )}
+                  </select>
+                ))}
+              </div>
+            </details>
           </div>
         </article>
       ))}

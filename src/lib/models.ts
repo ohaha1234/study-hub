@@ -6,6 +6,7 @@ export type Topic = {
 };
 export type Book = {
   filename?: string;
+  cover?: boolean;
   id: string;
   title: string;
   author: string;
@@ -18,15 +19,7 @@ export type Book = {
   updated?: number;
 };
 export type Chapter = { name: string; paragraphs: string[] };
-export type Note = {
-  id: string;
-  topic: string;
-  book: string;
-  source: string;
-  kind: string;
-  body: string;
-  time: string;
-};
+export type Note = import("./learning/model").Annotation;
 export type Word = import("./learning/model").Content;
 export type Feedback = {
   id: string;
@@ -45,6 +38,7 @@ export type Tables = {
   topics: Topic;
   books: Book;
   notes: Note;
+  wishes: import("./learning/model").Wish;
   vocab: Word;
   feedback: Feedback;
 };

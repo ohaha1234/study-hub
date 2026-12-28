@@ -1,4 +1,11 @@
-import { grades, type Library, type Policy } from "./model";
+import {
+  colors,
+  kinds,
+  stages,
+  grades,
+  type Library,
+  type Policy,
+} from "./model";
 import { submit } from "./queue";
 const tables = [
   "contents",
@@ -35,7 +42,11 @@ export function valid(p: Policy) {
   );
 }
 function manifest(d: Library) {
-  return Object.fromEntries(tables.map((k) => [k, d[k].length]));
+  return {
+    ...Object.fromEntries(tables.map((k) => [k, d[k].length])),
+    ...(d.notes ? { notes: d.notes.length } : {}),
+    ...(d.wishes ? { wishes: d.wishes.length } : {}),
+  };
 }
 export function backup(data: Library) {
   return {
@@ -61,6 +72,38 @@ export function inspect(file: ReturnType<typeof backup>, local: Library) {
       valid(d.policy) &&
       same(file.attachments, []),
   );
+  for (const rows of [d.notes, d.wishes]) {
+    if (rows === undefined) continue;
+    check(Array.isArray(rows));
+    unique(rows.map((x) => x.id));
+    for (const row of rows)
+      check(str(row.time) && Number.isFinite(Date.parse(row.time)));
+  }
+  for (const w of d.wishes ?? [])
+    check(
+      str(w.title) &&
+        w.title.trim() &&
+        typeof w.detail === "string" &&
+        kinds.includes(w.type) &&
+        stages.includes(w.status),
+    );
+  for (const n of d.notes ?? []) {
+    check(
+      [n.body, n.kind, n.book, n.topic, n.source].every(
+        (x) => typeof x === "string",
+      ),
+    );
+    const pos = (x?: number) => Number.isSafeInteger(x) && x! >= 0;
+    check(n.chapter === undefined || pos(n.chapter));
+    if (n.quote !== undefined || n.start !== undefined || n.color !== undefined)
+      check(
+        str(n.book) &&
+          str(n.quote) &&
+          pos(n.chapter) &&
+          pos(n.start) &&
+          colors.includes(n.color!),
+      );
+  }
   unique(d.contents.map((c) => c.id));
   unique(d.cards.map((c) => c.id));
   unique(d.progress.map((c) => c.cardId));
@@ -151,9 +194,20 @@ export function inspect(file: ReturnType<typeof backup>, local: Library) {
         d.extra.count >= 0),
   );
   return {
-    data: d,
+    data: {
+      ...d,
+      ...(local.notes ? { notes: merge(d.notes, local.notes) } : {}),
+      ...(local.wishes ? { wishes: merge(d.wishes, local.wishes) } : {}),
+    },
     added: d.cards.length - local.cards.length,
     merged: d.attempts.length - local.attempts.length,
     skipped: local.cards.length,
   };
+}
+
+// Local edits win when the same item occurs in both snapshots.
+function merge<T extends { id: string }>(incoming?: T[], local?: T[]) {
+  if (!local) return incoming;
+  const ids = new Set(local.map((x) => x.id));
+  return [...local, ...(incoming ?? []).filter((x) => !ids.has(x.id))];
 }

@@ -1,7 +1,7 @@
 import JSZip from "jszip";
 
 import type { Chapter } from "./models";
-export async function parseBook(bytes: ArrayBuffer) {
+export async function parseBook(bytes: ArrayBuffer, extractCover = false) {
   const zip = await JSZip.loadAsync(bytes);
   let remaining = 40 * 1024 * 1024;
   async function read(path: string) {
@@ -109,7 +109,23 @@ export async function parseBook(bytes: ArrayBuffer) {
     flush();
   }
   if (!chapters.length) throw Error("没有可读正文");
+  async function cover() {
+    const meta = opf
+      .querySelector('meta[name="cover"]')
+      ?.getAttribute("content");
+    const item =
+      opf.querySelector('item[properties~="cover-image"]') ||
+      Array.from(opf.querySelectorAll("manifest item")).find(
+        (x) => x.id === meta || (!meta && x.id === "cover"),
+      );
+    const mime = item?.getAttribute("media-type") || "";
+    if (!item || !/^image\/(jpeg|png|webp|gif)$/i.test(mime)) return;
+    const file = zip.file(items.get(item.id)!);
+    if (file)
+      return new Blob([await file.async("arraybuffer")], { type: mime });
+  }
   return {
+    cover: extractCover ? await cover().catch(() => undefined) : undefined,
     title: opf.querySelector("metadata title")?.textContent?.trim(),
     author: opf.querySelector("metadata creator")?.textContent?.trim(),
     chapters,

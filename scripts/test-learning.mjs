@@ -337,3 +337,66 @@ test("current Reactor key prefix, phrase subtitle and embedded audio reference",
     "reactor.json#abc",
   );
 });
+
+test("V6: episodes keep distinct FSRS identities and complete prompts", () => {
+  assert.equal(pack.title, "The Rehearsal · S01E01");
+  assert.equal(pack.episodes.length, 5);
+  let db = empty();
+  for (const [i, p] of pack.episodes.entries()) {
+    assert.equal(p.title, "The Rehearsal · S01E0" + (i + 2));
+    assert.ok(
+      p.cards.length >= 6 && p.questions.length >= 2 && p.sources.length >= 2,
+    );
+    assert.equal(p.registers.length, 3);
+    for (const r of p.registers) assert.ok(r.example.includes(r.focus));
+    for (const c of p.cards) {
+      for (const field of "id word type scene literal meaning example tone test key".split(
+        " ",
+      ))
+        assert.ok(c[field]?.trim());
+      db = collect(db, sceneContent(p.title, c));
+    }
+  }
+  assert.equal(db.cards.length, 30);
+  assert.deepEqual(inspect(backup(db), empty()).data.cards, db.cards);
+});
+test("V6: notes and wishes merge without losing local edits or legacy data", () => {
+  const d = empty(),
+    time = now.toISOString();
+  d.notes = [
+    {
+      id: "n",
+      chapter: 1,
+      start: 5,
+      quote: "hello",
+      color: "薄荷绿",
+      time,
+      body: "memo",
+      source: "test",
+      kind: "划线",
+      book: "sample",
+      topic: "",
+    },
+  ];
+  d.wishes = [
+    {
+      id: "w",
+      title: "Title",
+      detail: "",
+      time,
+      type: "书籍",
+      status: "待准备",
+    },
+  ];
+  const restored = inspect(JSON.parse(JSON.stringify(backup(d))), empty()).data;
+  assert.deepEqual(restored, d);
+  const local = structuredClone(d);
+  local.wishes[0].status = "已就绪";
+  assert.deepEqual(inspect(backup(d), local).data, local);
+  assert.deepEqual(inspect(backup(empty()), local).data, local);
+  d.notes[0].start = -1;
+  assert.throws(() => inspect(backup(d), empty()));
+  d.notes[0].start = 5;
+  d.wishes[0].title = " ";
+  assert.throws(() => inspect(backup(d), empty()));
+});

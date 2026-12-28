@@ -31,11 +31,23 @@ export function initial() {
 }
 export function read(): Library {
   const raw = localStorage.getItem(key);
-  if (!raw) return initial();
+  if (!raw) return withNotes(initial());
   const file = JSON.parse(raw);
   if (file.schemaVersion !== 1 || !file.data?.cards)
     throw Error("无法读取学习库，已保留原数据");
-  return file.data;
+  return withNotes(file.data);
+}
+function withNotes(db: Library) {
+  if (!db.notes) {
+    const previous = localStorage.getItem("study-hub:notes");
+    if (previous) {
+      const legacy = JSON.parse(previous);
+      if (legacy.schemaVersion !== 1 || !Array.isArray(legacy.rows))
+        throw Error("无法读取旧笔记");
+      db.notes = legacy.rows;
+    }
+  }
+  return db;
 }
 export function write(d: Library, expected: Library, restore = false) {
   if (JSON.stringify(read()) !== JSON.stringify(expected))

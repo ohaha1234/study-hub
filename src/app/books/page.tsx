@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import Wishes, { ShelfHelp } from "../wishes";
 import { Books, useList, api, Options } from "../ui";
 import { Book, Topic, statuses } from "@/lib/models";
 import { UploadCloud } from "lucide-react";
@@ -53,21 +54,15 @@ export default function Library() {
     wait(false);
   }
   return (
-    <div className="stack">
+    <div className="stack library">
       <header>
         <h1>我的书库</h1>
+        <Wishes kind="书籍" />
       </header>
-      <p>
-        <small>
-          Mac 随身书架 · 已核对 90 本。选择文件时按 ⇧⌘G 粘贴路径，⌘A
-          全选。文件仅保存在本机，按内容去重。
-        </small>
-        <br />
-        ~/Documents/Codex/2026-12-25/zlibrary/outputs/随身书架
-      </p>
+      <ShelfHelp />
       {result && <p role="status">{result}</p>}
       <section
-        className="panel space-y-4"
+        className="import-books"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
           e.preventDefault();
@@ -75,7 +70,6 @@ export default function Library() {
         }}
       >
         <header>
-          <h3>导入电子书</h3>
           <label>
             关联领域{" "}
             <select value={topic} onChange={(e) => set(e.target.value)}>
@@ -85,8 +79,8 @@ export default function Library() {
         </header>
         <label className="drop">
           <UploadCloud size={28} />
-          {busy ? "正在导入…" : "点击选择或拖放电子书"}
-          <small>EPUB / PDF · 支持多选</small>
+          {busy ? "正在导入…" : "选择电子书"}
+          <small>EPUB / PDF · 多选或拖放</small>
           <input
             className="sr-only"
             disabled={busy}
@@ -101,7 +95,7 @@ export default function Library() {
         </label>
       </section>
       <section>
-        <div className="flex flex-wrap gap-2 mb-5">
+        <div className="filters">
           <input
             className="flex-1 min-w-40"
             type="search"

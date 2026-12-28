@@ -160,5 +160,592 @@
       "focus": "quietly dispenses with",
       "tone": "前后两个 half 构成反讽，轻描淡写地点出他把对方的声音省掉了。"
     }
+  ],
+  "episodes": [
+    {
+      "title": "The Rehearsal · S01E02",
+      "episode": "Scion",
+      "point": "谁决定一次育儿排练够不够真实？",
+      "sources": [
+        [
+          "分集对白 · Springfield",
+          "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e02&tv-show=the-rehearsal-2022"
+        ],
+        [
+          "第一季分集指南 · Sky",
+          "https://www.sky.com/watch/the-rehearsal/season-1-guide"
+        ],
+        [
+          "剧集资料 · HBO Max",
+          "https://www.hbomax.com/show/609d8b4c-f0a6-4a5d-b9d3-bb0f2e207efb"
+        ]
+      ],
+      "cards": [
+        {
+          "id": "s01e02-1",
+          "word": "a walk in the park",
+          "type": "冷面反讽",
+          "scene": "夜班操作员睡着，机器婴儿没按计划哭。",
+          "literal": "公园里散步。",
+          "meaning": "轻松来自制作失误。旁白把少受罪当成 Angela 的损失，笑点在于服务质量竟要靠顾客睡不好来证明。",
+          "example": "Compared with getting the permit, building the deck was a walk in the park.",
+          "tone": "多用于事后比较。提前说容易，会压低别人求助的正当性。",
+          "test": "A manager calls tomorrow’s migration a walk in the park. Who might stay quiet?",
+          "key": "预见风险的新人可能怕显得能力不足。"
+        },
+        {
+          "id": "s01e02-2",
+          "word": "a night owl",
+          "type": "地道搭配",
+          "scene": "旁白解释夜班为何失守。",
+          "literal": "夜猫子。",
+          "meaning": "把岗位失职讲成作息偏好，语气体贴得反常。用人的决定也悄悄退出了句子。",
+          "example": "We hired a morning person to run the midnight desk.",
+          "tone": "说性情比说不称职柔和，也更容易回避排班责任。",
+          "test": "Why say “an early bird” instead of “unreliable”?",
+          "key": "限定问题发生的时段，保留对整体能力的肯定。"
+        },
+        {
+          "id": "s01e02-3",
+          "word": "my husband could be at work",
+          "type": "语用潜台词",
+          "scene": "Angela 解释独自带孩子仍符合未来设想。",
+          "literal": "丈夫此刻可能在上班。",
+          "meaning": "could 只须给出一种说得通的情形，就能挡住尽快找伴侣的压力。听成对未来家庭分工的承诺就过头了。",
+          "example": "The client could be travelling.",
+          "tone": "替缺席者留余地，也可用来争取时间。",
+          "test": "Does “She could be in transit” mean the speaker checked?",
+          "key": "只提出可能解释，没有声称核实过。"
+        },
+        {
+          "id": "s01e02-4",
+          "word": "Scion",
+          "type": "文化双关",
+          "scene": "约会对象反复提及自己撞毁的车。",
+          "literal": "汽车品牌，也可指家族后裔。",
+          "meaning": "车名让一次惊险经历有了固定讲法。与育儿主线并置，集名又可读出血脉延续的意味。这是双关解读，不能据此断定创作动机。",
+          "example": "The scion of a banking family took the bus.",
+          "tone": "后裔义带社会版人物特写的阶层色彩。",
+          "test": "What does “a hotel scion” imply that “a hotel manager” doesn’t?",
+          "key": "前者指向家族资本或声望，未必担任管理职务。"
+        },
+        {
+          "id": "s01e02-5",
+          "word": "due diligence",
+          "type": "语域与责任",
+          "scene": "Nathan 跟车，旁白以家长利益解释同行。",
+          "literal": "尽到合理审查义务。",
+          "meaning": "借交易审查的语气给私人观察安上公共职责。听到这类郑重用语，可追问谁委托、查了什么。",
+          "example": "We did our due diligence before choosing a sitter.",
+          "tone": "日常场合刻意正式，既能宽慰也能自我辩护。",
+          "test": "Does “We did our due diligence” guarantee a good outcome?",
+          "key": "声称过程尽责，未保证结果。"
+        },
+        {
+          "id": "s01e02-6",
+          "word": "opt out",
+          "type": "社会规训",
+          "scene": "Nathan 加入共同育儿前致电童演家长，强调机会难得又允许退出。",
+          "literal": "主动选择退出。",
+          "meaning": "退出在程序上可行，话语上却被包装成放弃稀缺机会。留意谁得主动开口说不。",
+          "example": "You can opt out of the team photo at any time.",
+          "tone": "适合说明流程。掌权者还需交代退出有无代价。",
+          "test": "Compare “Opt out by Friday” with “Opt in by Friday.” Who does nothing and still appears?",
+          "key": "前者默认参加，沉默者也会入镜。"
+        }
+      ],
+      "questions": [
+        "How does a sleeping operator change what counts as good service to Angela?",
+        "Would the parents hear the same invitation if Nathan led with the right to withdraw?"
+      ],
+      "registers": [
+        {
+          "label": "Casual",
+          "example": "The crew gets to call the shots on how tough this gets.",
+          "focus": "call the shots",
+          "tone": "把决定权说成掌控场面，适合朋友间质疑。"
+        },
+        {
+          "label": "Workplace / Policy",
+          "example": "The production team determines the level of difficulty participants experience.",
+          "focus": "determines",
+          "tone": "直接指出决策主体，方便追问标准。"
+        },
+        {
+          "label": "Dry Irony",
+          "example": "Motherhood, it turns out, comes with a difficulty setting.",
+          "focus": "difficulty setting",
+          "tone": "借游戏菜单的轻松口吻写人为操控。"
+        }
+      ]
+    },
+    {
+      "title": "The Rehearsal · S01E03",
+      "episode": "Gold Digger",
+      "point": "制造出来的情境也能引出真实的悲伤。",
+      "sources": [
+        [
+          "分集对白 · Springfield",
+          "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e03&tv-show=the-rehearsal-2022"
+        ],
+        [
+          "第一季分集指南 · Sky",
+          "https://www.sky.com/watch/the-rehearsal/season-1-guide"
+        ],
+        [
+          "剧集资料 · HBO Max",
+          "https://www.hbomax.com/show/609d8b4c-f0a6-4a5d-b9d3-bb0f2e207efb"
+        ]
+      ],
+      "cards": [
+        {
+          "id": "s01e03-1",
+          "word": "gold digger",
+          "type": "文化标签",
+          "scene": "Patrick 转述哥哥对女友 Nessa 的判断。",
+          "literal": "掘金者。",
+          "meaning": "把择偶动机压成一个贬称，举证负担随之落到被贴标签的人身上。节目后来安排真金出现，又让隐喻落回字面。",
+          "example": "Once the tabloids called him a gold digger, every gift looked suspicious.",
+          "tone": "常带性别偏见。转述时明确是谁的判断。",
+          "test": "How does “His relatives call her a gold digger” differ from “She is one”?",
+          "key": "把评价归还给亲属，叙述者没有替他们背书。"
+        },
+        {
+          "id": "s01e03-2",
+          "word": "out for money",
+          "type": "语用潜台词",
+          "scene": "Patrick 复述哥哥怎样看待他交往过的人。",
+          "literal": "冲着钱来。",
+          "meaning": "out for 把利益说成行动目的。从某人能获利推到她只图钱，中间缺了动机证据。",
+          "example": "They’re out for publicity.",
+          "tone": "指控性强，通常暗示公开理由只是借口。",
+          "test": "Is “They stand to gain” equally accusatory?",
+          "key": "只陈述有获益可能，动机判断更弱。"
+        },
+        {
+          "id": "s01e03-3",
+          "word": "withholding",
+          "type": "语域与权力",
+          "scene": "旁白设计如何模拟对方扣住遗产的感受。",
+          "literal": "扣着不给。",
+          "meaning": "比尚未到账多了一位能选择放手的人。镜头先让观众进入 Patrick 的受阻感，并未裁定遗嘱的效力。",
+          "example": "The board is withholding approval pending a review.",
+          "tone": "适合强调决定权，可能引出追责。",
+          "test": "Change “Payment is delayed” to “Finance is withholding payment.” What changed?",
+          "key": "点出有意暂扣的主体，不再只报告状态。"
+        },
+        {
+          "id": "s01e03-4",
+          "word": "I want to honor that",
+          "type": "语用潜台词",
+          "scene": "扮演哥哥的人先肯定情谊，再提出交付黄金的顾虑。",
+          "literal": "我想尊重那份心意。",
+          "meaning": "want to 把善意放在前面，实际行动仍悬而未决。听者若立刻道谢，会过早接受对方已作承诺的假设。",
+          "example": "I want to honor that request, but I need both signatures.",
+          "tone": "适合保留关系的拒绝前奏。",
+          "test": "Has “I want to honor the original price” locked in the price?",
+          "key": "只承认意愿，仍需确认执行条件。"
+        },
+        {
+          "id": "s01e03-5",
+          "word": "one and done",
+          "type": "地道搭配",
+          "scene": "Patrick 想结束一再重来的争执。",
+          "literal": "一次就结束。",
+          "meaning": "口语里的短促押韵把反复消耗压成了对终局的要求。此刻他在谈悲伤被重新唤起的次数。",
+          "example": "I’d like the interview to be one and done.",
+          "tone": "适合同辈谈负担，在哀悼场合替别人说显得轻率。",
+          "test": "Would “one and done” reassure a patient about follow-up care?",
+          "key": "可能让人担心后续被放弃，须说明仅指某项操作。"
+        },
+        {
+          "id": "s01e03-6",
+          "word": "I never heard from Patrick again",
+          "type": "冷面反讽",
+          "scene": "排练引出激烈情绪，旁白后来交代联系中断。",
+          "literal": "此后再没收到 Patrick 的消息。",
+          "meaning": "叙述突然缩到自己知道的范围。观众得到戏剧性的收束，却无法据此填上现实谈判的结局。",
+          "example": "The pilot ended in applause. We never heard from procurement again.",
+          "tone": "句子越平，前面的成功叙事越显可疑。",
+          "test": "Can a reviewer conclude that the brothers reconciled?",
+          "key": "不能，失联甚至不足以证明真实谈判发生。"
+        }
+      ],
+      "questions": [
+        "When does the staged gold stop being a prop for Patrick?",
+        "What would an honest ending have to leave unresolved about Nessa and the inheritance?"
+      ],
+      "registers": [
+        {
+          "label": "Casual",
+          "example": "They made it up, but the hurt was real.",
+          "focus": "the hurt was real",
+          "tone": "口语用 hurt 保留当事人的感受。"
+        },
+        {
+          "label": "Workplace / Policy",
+          "example": "A staged dispute can elicit genuine grief.",
+          "focus": "elicit",
+          "tone": "区分诱因与反应，用 can 限定外推。"
+        },
+        {
+          "label": "Dry Irony",
+          "example": "The gold needed a backstory. The grief came ready-made.",
+          "focus": "ready-made",
+          "tone": "把悲伤写成现成道具，暗指制作方取用他人痛苦。"
+        }
+      ]
+    },
+    {
+      "title": "The Rehearsal · S01E04",
+      "episode": "The Fielder Method",
+      "point": "观察得再细也可能误读对方。",
+      "sources": [
+        [
+          "分集对白 · Springfield",
+          "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e04&tv-show=the-rehearsal-2022"
+        ],
+        [
+          "第一季分集指南 · Sky",
+          "https://www.sky.com/watch/the-rehearsal/season-1-guide"
+        ],
+        [
+          "剧集资料 · HBO Max",
+          "https://www.hbomax.com/show/609d8b4c-f0a6-4a5d-b9d3-bb0f2e207efb"
+        ]
+      ],
+      "cards": [
+        {
+          "id": "s01e04-1",
+          "word": "your primary",
+          "type": "制度用语",
+          "scene": "Nathan 要演员挑一个现实中的人作为观察对象。",
+          "literal": "你的主要对象。",
+          "meaning": "把形容词名词化，像课堂里人人都懂的岗位名称。被观察者从一个人变成了作业的一部分。",
+          "example": "Has anyone asked the subject whether she wants to take part?",
+          "tone": "剧中课堂自定义称呼，日常不可直接当作通用表演术语。",
+          "test": "What disappears when a neighbour becomes “my subject”?",
+          "key": "邻里之间相互承认的关系，以及对方是否知情的问题。"
+        },
+        {
+          "id": "s01e04-2",
+          "word": "secretly observe",
+          "type": "社会规训",
+          "scene": "学员接到暗中观察并与陌生人互动的任务。",
+          "literal": "秘密观察。",
+          "meaning": "课堂指令让隐瞒显得像技术要求。观察者一开口，就会改变后来被当作证据的行为。",
+          "example": "The shoppers were asked to observe staff discreetly.",
+          "tone": "discreetly 强调不引人注意，未必意味着对方完全不知情。",
+          "test": "Does “discreet observation” establish informed consent?",
+          "key": "没有说明被观察者获得了什么信息。"
+        },
+        {
+          "id": "s01e04-3",
+          "word": "go through the line",
+          "type": "北美日常规范",
+          "scene": "Thomas 解释为何在果昔碗店难以深聊。",
+          "literal": "随队伍向前走完流程。",
+          "meaning": "柜台前的交谈有隐形时限。队尾顾客即使一句不说，也能让停留的人感到越界。",
+          "example": "I didn’t want to hold up the line just to chat.",
+          "tone": "北美口语里 line 很自然，hold up 更强调对后面人的影响。",
+          "test": "Why might a cashier’s “Anything else?” end a conversation?",
+          "key": "按服务流程邀请最后一项需求，同时暗示该结账让位。"
+        },
+        {
+          "id": "s01e04-4",
+          "word": "something felt off",
+          "type": "地道搭配",
+          "scene": "旁白描述跟进 Thomas 时的不对劲。",
+          "literal": "感觉哪里不对。",
+          "meaning": "把判断锚在感受上，暂不指认原因。悬念由此产生，也给叙述者留下改口空间。",
+          "example": "Something felt off about the timing.",
+          "tone": "可用作调查起点，正式指控仍需事实。",
+          "test": "Why not write “The figures were fraudulent” at this stage?",
+          "key": "疑点尚未证实，更谈不上主观欺骗。"
+        },
+        {
+          "id": "s01e04-5",
+          "word": "in general",
+          "type": "语用潜台词",
+          "scene": "Thomas 谈起为接近对方而说的谎。",
+          "literal": "一般来说。",
+          "meaning": "句尾补一个范围限定，既表达不舒服，也避免当面指控布置任务的老师。",
+          "example": "I try to keep weekends free, in general.",
+          "tone": "视停顿可听成软拒绝，别急着替对方宣布例外。",
+          "test": "A junior says “I avoid those calls, in general.” What should a manager ask?",
+          "key": "先问这一次是否也不愿参加，给明确拒绝的空间。"
+        },
+        {
+          "id": "s01e04-6",
+          "word": "a change in perspective",
+          "type": "冷面反讽",
+          "scene": "Nathan 体验 Thomas 的位置，结尾又借年龄回退重启父子关系。",
+          "literal": "换个视角。",
+          "meaning": "励志套语通常要求自己换想法。这里导演连现实布景和演员年龄都能换，谁有权重新开始便成了问题。",
+          "example": "A change in perspective is easier when you own the edit.",
+          "tone": "后半句适合评论，直接对同事说会像在质疑公正。",
+          "test": "Who can afford a fresh start in a documentary edit?",
+          "key": "掌握剪辑权的人更能决定哪段经历算起点。"
+        }
+      ],
+      "questions": [
+        "What does Thomas learn from the queue that Nathan’s instructions leave out?",
+        "Does playing Thomas make Nathan more accountable to him, or just more confident in his own interpretation?"
+      ],
+      "registers": [
+        {
+          "label": "Casual",
+          "example": "You can watch someone all day and still get them wrong.",
+          "focus": "get them wrong",
+          "tone": "强调误读，适合朋友间提醒。"
+        },
+        {
+          "label": "Workplace / Policy",
+          "example": "Extended observation does not establish a participant’s intent.",
+          "focus": "does not establish",
+          "tone": "明确证据能支持的结论边界。"
+        },
+        {
+          "label": "Dry Irony",
+          "example": "He knew the room by heart. The tenant remained a theory.",
+          "focus": "remained a theory",
+          "tone": "用空间细节反衬对人的臆测。"
+        }
+      ]
+    },
+    {
+      "title": "The Rehearsal · S01E05",
+      "episode": "Apocalypto",
+      "point": "谁掌握拍摄权，谁就更有机会决定孩子接触哪种传统。",
+      "sources": [
+        [
+          "分集对白 · Springfield",
+          "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e05&tv-show=the-rehearsal-2022"
+        ],
+        [
+          "第一季分集指南 · Sky",
+          "https://www.sky.com/watch/the-rehearsal/season-1-guide"
+        ],
+        [
+          "剧集资料 · HBO Max",
+          "https://www.hbomax.com/show/609d8b4c-f0a6-4a5d-b9d3-bb0f2e207efb"
+        ]
+      ],
+      "cards": [
+        {
+          "id": "s01e05-1",
+          "word": "swimming lessons",
+          "type": "语用潜台词",
+          "scene": "Nathan 用游泳课交代外出，实际带 Adam 接触犹太传统。",
+          "literal": "游泳课。",
+          "meaning": "家庭日程听起来琐碎可信，恰好能免去价值协商。随后还得准备泳池细节，说明寻常借口也有维护成本。",
+          "example": "I put it down as an errand so nobody would ask.",
+          "tone": "事后自述有坦白意味，对家人说可能加深不信任。",
+          "test": "Why would a question about a lifeguard matter here?",
+          "key": "日常追问足以检验掩饰是否连贯。"
+        },
+        {
+          "id": "s01e05-2",
+          "word": "director of this show",
+          "type": "冷面反讽",
+          "scene": "旁白提到 Mel Gibson，随即申明节目由自己执导。",
+          "literal": "这档节目的导演。",
+          "meaning": "家庭分歧突然按片场职权处理。把争论变成选材问题，等于把最后决定权留给拿摄影机的人。",
+          "example": "Luckily for my argument, I also edited the minutes.",
+          "tone": "自嘲能揭露利益冲突，不能消除它。",
+          "test": "Why does “I also wrote the minutes” undercut a claim of consensus?",
+          "key": "记录者可筛选哪些异议进入正式版本。"
+        },
+        {
+          "id": "s01e05-3",
+          "word": "gets featured",
+          "type": "语域与权力",
+          "scene": "Nathan 讨论哪种信仰能在节目里出现。",
+          "literal": "被重点呈现。",
+          "meaning": "featured 属于节目编排和宣传的词。用它谈传承，观众会听见信仰与镜头份额被放在同一架天平上。",
+          "example": "Who gets featured in the annual report?",
+          "tone": "常用来追问可见度分配，未直接指控排斥。",
+          "test": "How is being featured different from being included?",
+          "key": "被纳入可能只是出现，被重点呈现意味着额外注意力。"
+        },
+        {
+          "id": "s01e05-4",
+          "word": "had his story straight",
+          "type": "地道搭配",
+          "scene": "Nathan 预演 Adam 回家可能被问到的问题。",
+          "literal": "把说辞理顺。",
+          "meaning": "story straight 既可指核清事实，也可暗示串口供。孩子要记住游泳经历时，后一层意味尤其突出。",
+          "example": "Let’s get our facts straight before the hearing.",
+          "tone": "正式场合用 facts 比 story 少一点共谋感。",
+          "test": "Why might “get our stories straight” alarm an auditor?",
+          "key": "复数说法暗示不同证词需先统一，可能损害独立性。"
+        },
+        {
+          "id": "s01e05-5",
+          "word": "chief cornerstone",
+          "type": "宗教典故",
+          "scene": "Miriam 与 Angela 谈共同价值时，Angela 把话题带回基督。",
+          "literal": "最重要的房角石。",
+          "meaning": "借圣经建筑意象把基督放在信仰根基的位置。双方一边谈可共存的行为准则，一边谈不可替换的信条。",
+          "example": "Trust is a cornerstone of the partnership.",
+          "tone": "一般场合用 a cornerstone，原表达带明显的经文语感。",
+          "test": "What shifts between “a shared value” and “the cornerstone”?",
+          "key": "从可并列的一项原则转为支撑全局的前提。"
+        },
+        {
+          "id": "s01e05-6",
+          "word": "These doughnuts are delicious",
+          "type": "话题转移",
+          "scene": "结尾 Miriam 谈以色列的贡献，谈话转向甜甜圈。",
+          "literal": "这些甜甜圈真好吃。",
+          "meaning": "赞美食物既能保持餐桌亲和，又不必响应宏大主张。转移本身可观察，不能据此判定说话者的政治立场。",
+          "example": "That’s quite a speech. Who made this pie?",
+          "tone": "亲友餐桌可用，正式问答会被听作闪避。",
+          "test": "Does complimenting dessert signal disagreement?",
+          "key": "只能说没有接续原题，赞同与否仍悬而未决。"
+        }
+      ],
+      "questions": [
+        "What changes when Nathan frames religious upbringing as a programming decision?",
+        "Why do shared values fail to settle Miriam and Angela’s disagreement?"
+      ],
+      "registers": [
+        {
+          "label": "Casual",
+          "example": "He’s got the camera, so he gets a bigger say.",
+          "focus": "a bigger say",
+          "tone": "用话语权的不对等说出直觉。"
+        },
+        {
+          "label": "Workplace / Policy",
+          "example": "Editorial control may skew which traditions the child encounters.",
+          "focus": "may skew",
+          "tone": "指出偏向的可能来源，保留证据边界。"
+        },
+        {
+          "label": "Dry Irony",
+          "example": "Both parents had a voice. One had final cut.",
+          "focus": "final cut",
+          "tone": "用影视行业的最终剪辑权戳破表面对等。"
+        }
+      ]
+    },
+    {
+      "title": "The Rehearsal · S01E06",
+      "episode": "Pretend Daddy",
+      "point": "拍摄结束并不能让依恋按时结束。",
+      "sources": [
+        [
+          "分集对白 · Springfield",
+          "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e06&tv-show=the-rehearsal-2022"
+        ],
+        [
+          "第一季分集指南 · Sky",
+          "https://www.sky.com/watch/the-rehearsal/season-1-guide"
+        ],
+        [
+          "剧集资料 · HBO Max",
+          "https://www.hbomax.com/show/609d8b4c-f0a6-4a5d-b9d3-bb0f2e207efb"
+        ]
+      ],
+      "cards": [
+        {
+          "id": "s01e06-1",
+          "word": "background",
+          "type": "行业语域",
+          "scene": "生日派对为控制费用使用背景演员。",
+          "literal": "背景。",
+          "meaning": "片场用岗位集合称呼一群人。派对恰恰需要他们像宾客一样回应孩子，成本分类因而变成社交障碍。",
+          "example": "We need more background for the café scene.",
+          "tone": "片场简略说法，日常活动中这样称呼来宾很失礼。",
+          "test": "What gets lost when guests become background?",
+          "key": "宾客应有的回应和参与被降成画面填充。"
+        },
+        {
+          "id": "s01e06-2",
+          "word": "in post-production",
+          "type": "冷面反讽",
+          "scene": "旁白解释一般节目可在后期补上派对人声。",
+          "literal": "在后期制作时。",
+          "meaning": "成片能热闹，身处其中的人却只能听见当时的安静。观众和参与者得到两种版本的生日。",
+          "example": "We can add applause in post. The speaker still has to face the room.",
+          "tone": "in post 是制作行业口语，后一句把成本转回现场的人。",
+          "test": "Who benefits from a laugh track added later?",
+          "key": "主要改变观众的体验，现场表演者当时得不到回应。"
+        },
+        {
+          "id": "s01e06-3",
+          "word": "pretend daddy",
+          "type": "亲属称谓",
+          "scene": "Amber 转述儿子 Remy 怎样称呼 Nathan。",
+          "literal": "假扮的爸爸。",
+          "meaning": "孩子能说出 pretend，仍可能把 daddy 的亲密期待带回家。能命名虚构和能承受分离是两回事。",
+          "example": "She knows it’s a game. She still misses her teammate.",
+          "tone": "适合承认感受，避免替孩子下心理诊断。",
+          "test": "Does using “pretend” settle whether a child is attached?",
+          "key": "只能说明会使用角色标签，不能证明没有依恋。"
+        },
+        {
+          "id": "s01e06-4",
+          "word": "we’re just friends",
+          "type": "语用潜台词",
+          "scene": "Nathan 用恐龙游戏类比父子扮演，向 Remy 重定关系。",
+          "literal": "我们只是朋友。",
+          "meaning": "just 缩小了关系义务。成人听来是温和澄清，孩子听见的也许是一种降级。",
+          "example": "We’re just colleagues outside the project.",
+          "tone": "划界有效，但可能贬低对方珍视的关系。",
+          "test": "What work does “just” do in “just a game”?",
+          "key": "要求对方降低事件分量，有时也抹去了真实感受。"
+        },
+        {
+          "id": "s01e06-5",
+          "word": "right?",
+          "type": "社会规训",
+          "scene": "Nathan 向 Remy 解释表演与现实，反复寻求肯定。",
+          "literal": "对吧？",
+          "meaning": "句尾已经替孩子备好首选答案。成人若把顺从当作理解，就可能高估说明的效果。",
+          "example": "You know you can leave, right?",
+          "tone": "语调和权力关系决定它像关心还是催人点头。",
+          "test": "Replace “You understand, right?” with an open question.",
+          "key": "可问 What do you think happens next? 让对方自己说明。"
+        },
+        {
+          "id": "s01e06-6",
+          "word": "I thought you were my mom",
+          "type": "角色错位",
+          "scene": "Nathan 扮演 Amber 时又自称父亲，孩子指出错位。",
+          "literal": "我以为你演的是我妈妈。",
+          "meaning": "I thought 把纠正包装成自己的旧理解，给对方留出解释空间。一直负责解释角色的大人，此刻反由孩子提醒。",
+          "example": "I thought you were chairing this meeting.",
+          "tone": "可礼貌纠偏，重读 you 时责问感增强。",
+          "test": "Why is “I thought we agreed” sharper than “Did we agree?”",
+          "key": "前者把共识当成既有前提，让对方解释为何偏离。"
+        }
+      ],
+      "questions": [
+        "What can the editors repair for the birthday audience that they cannot repair for the guests?",
+        "When Nathan plays Amber, whose need for reassurance does the scene serve?"
+      ],
+      "registers": [
+        {
+          "label": "Casual",
+          "example": "The shoot’s over. The kid still misses him.",
+          "focus": "still misses him",
+          "tone": "短句保留时间落差。"
+        },
+        {
+          "label": "Workplace / Policy",
+          "example": "Productions should plan for attachments that outlast filming.",
+          "focus": "outlast filming",
+          "tone": "把观察转成制作方可以承担的后续责任。"
+        },
+        {
+          "label": "Dry Irony",
+          "example": "The crew wrapped on time. Attachment missed the memo.",
+          "focus": "missed the memo",
+          "tone": "把依恋拟作没收到下班通知的工作人员。"
+        }
+      ]
+    }
   ]
 }

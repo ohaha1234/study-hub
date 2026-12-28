@@ -6,8 +6,10 @@ import { read, write } from "./learning";
 import { add } from "../learning/model";
 import type { Article, Track, Book, Tables } from "../models";
 type Key = Exclude<keyof Tables, "vocab">;
-const seed = { ...demo, notes: [], feedback: [], briefings: [] };
+const seed = { ...demo, wishes: [], notes: [], feedback: [], briefings: [] };
 function list<K extends Key>(key: K): Tables[K][] {
+  if (key === "wishes" || key === "notes")
+    return (read()[key as "notes" | "wishes"] ?? []) as Tables[K][];
   const raw = localStorage.getItem("study-hub:" + key);
   if (!raw) return [...seed[key]] as Tables[K][];
   const v = JSON.parse(raw);
@@ -78,11 +80,18 @@ async function book(f: FormData): Promise<Book | null> {
   const pdf = /\.pdf$/i.test(file.name);
   if (pdf && !new TextDecoder().decode(buf.slice(0, 1024)).includes("%PDF-"))
     throw Error("PDF 格式无效");
-  const info = pdf ? null : await parseBook(buf);
+  const info = pdf ? null : await parseBook(buf, true);
   await put(id, file);
+  const cover =
+    !!info?.cover &&
+    (await put("cover:" + id, info.cover).then(
+      () => true,
+      () => false,
+    ));
   return {
     id,
     filename: file.name,
+    cover,
     title: info?.title || file.name.replace(/\.\w+$/, ""),
     author: info?.author || "",
     topic: String(f.get("topic") || ""),
@@ -142,6 +151,7 @@ async function request(url: string, method: string, value: unknown) {
     time = new Date().toISOString();
   let row: unknown = { ...p, id: uid, time, status: "待处理" };
   if (method === "POST") {
+    if (key === "wishes") row = { ...p, id: uid, time, status: "待准备" };
     if (key === "books") {
       row = await book(value as FormData);
       if (!row) return null;
@@ -176,6 +186,11 @@ async function request(url: string, method: string, value: unknown) {
         : rows.map((x) =>
             x.id === id ? { ...x, ...p, updated: Date.now() } : x,
           );
+  if (key === "notes" || key === "wishes") {
+    const db = read();
+    write({ ...db, [key]: updated }, db);
+    return row;
+  }
   localStorage.setItem(
     "study-hub:" + key,
     JSON.stringify({ schemaVersion: 1, rows: updated }),

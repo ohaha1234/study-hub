@@ -1,4 +1,5 @@
 "use client";
+import Wishes from "./wishes";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
@@ -95,6 +96,7 @@ export default function Studio() {
   return (
     <div className="studio">
       <ReviewSummary />
+      <Wishes home />
       <h1>学习领域</h1>
       <div className="domains">
         {topics.length > 0 &&
